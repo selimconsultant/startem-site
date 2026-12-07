@@ -99,7 +99,7 @@ img{max-width:100%;display:block}
 .svc-head h2{font-size:clamp(36px,4.2vw,56px);margin-bottom:14px}
 .tag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:15px;white-space:nowrap;transform:rotate(2deg)}
 .tag b{color:var(--lime)}
-.quad{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-left:148px}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-left:148px}
 .quad div{background:var(--gray);border-radius:24px;padding:24px}
 .quad h4{font-size:21px;margin:0 0 12px}
 .quad ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55;color:#4b5f53}
@@ -157,7 +157,7 @@ img{max-width:100%;display:block}
   .gal{grid-template-columns:1fr 1fr}.gal figure,.gal figure:nth-child(4),.gal figure:nth-child(5){grid-column:span 1}
   .sec{padding:80px 0}.cta{padding:96px 0}
 }
-@media (max-width:560px){.steps{grid-template-columns:1fr}.gal{grid-template-columns:1fr}.wrap{padding:0 20px}.nav{gap:6px 16px;font-size:14px}.hero .photo{height:340px}}
+@media (max-width:560px){.quad{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.gal{grid-template-columns:1fr}.wrap{padding:0 20px}.nav{gap:6px 16px;font-size:14px}.hero .photo{height:340px}}
 
 /* pillar card cursor glow */
 .row::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%)}
