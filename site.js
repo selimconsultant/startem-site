@@ -132,4 +132,18 @@
       m.addEventListener('mouseenter', stop); m.addEventListener('focusin', stop);
     }
   });
+
+  // Filter articles by theme
+  var fl = document.querySelector('.filters');
+  if(fl){
+    var cardsEl = document.querySelectorAll('[data-cards] .acard'), nores = document.querySelector('.nores');
+    fl.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        fl.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var f = b.dataset.f, shown = 0;
+        cardsEl.forEach(function(c){ var ok = f === 'all' || (' ' + c.dataset.themes + ' ').indexOf(' ' + f + ' ') > -1; c.classList.toggle('hide', !ok); if(ok) shown++; });
+        if(nores) nores.hidden = shown > 0;
+      });
+    });
+  }
 })();

@@ -332,3 +332,20 @@ h1,h2{text-wrap:balance}
 .mcount{font-weight:700;color:var(--muted);min-width:44px;text-align:center}
 .js .mpanel h3{display:none}
 @media (max-width:900px){.mpanel.on{grid-template-columns:1fr}.meth .step::before{display:none}}
+/* ---- Inspirations: themes, filters, links ---- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.filters button{font:inherit;font-weight:600;font-size:15px;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);padding:10px 18px;border-radius:999px;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.filters button span{font-size:12px;font-weight:700;background:var(--gray);border-radius:999px;padding:2px 8px}
+.filters button:hover{border-color:var(--green)}
+.filters button.on{background:var(--green);border-color:var(--green);color:#fff}
+.filters button.on span{background:var(--lime);color:var(--ink)}
+.acard.hide{display:none}
+.nores{font-size:18px;padding:40px 0}
+.ths{display:flex;flex-wrap:wrap;gap:6px;margin:4px 12px 0}
+.th{font-size:12px;font-weight:700;background:#fff;color:var(--green);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.seealso{display:block;background:var(--gray);border-left:5px solid var(--green);border-radius:0 20px 20px 0;padding:20px 24px;margin:36px 0;font-size:17px;line-height:1.6}
+.seealso b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:4px}
+.seealso a{display:inline-block;margin-top:6px;text-decoration:none}
+.seealso a:hover{text-decoration:underline}
+.related{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.related .cards{grid-template-columns:1fr}
