@@ -110,11 +110,14 @@
       cur = (i + n) % n;
       bs.forEach(function(b, k){ b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); b.tabIndex = k === cur ? 0 : -1; b.classList.toggle('done', k < cur); });
       ps.forEach(function(p, k){ p.classList.toggle('on', k === cur); });
-      steps.style.setProperty('--prog', ((cur + 1) / n * 100) + '%');
+      var segs = m.querySelectorAll('.mbar span');
+      segs.forEach(function(sg, k){ sg.classList.toggle('done', k < cur); sg.classList.remove('cur'); });
+      if(segs[cur]){ void segs[cur].offsetWidth; segs[cur].classList.add('cur'); }
       if(cnt) cnt.textContent = (cur + 1) + ' / ' + n;
       if(focus) bs[cur].focus();
     }
-    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    var bar = m.querySelector('.mbar');
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } if(bar) bar.classList.remove('auto'); }
     bs.forEach(function(b, k){
       b.addEventListener('click', function(){ stop(); go(k); });
       b.addEventListener('keydown', function(e){
@@ -127,7 +130,7 @@
     go(0);
     if(!reduce && 'IntersectionObserver' in window){
       new IntersectionObserver(function(en, o){
-        if(en[0].isIntersecting){ o.disconnect(); timer = setInterval(function(){ go(cur + 1); }, 4500); }
+        if(en[0].isIntersecting){ o.disconnect(); if(bar) bar.classList.add('auto'); go(cur); timer = setInterval(function(){ go(cur + 1); }, 4500); }
       }, {threshold:.5}).observe(m);
       m.addEventListener('mouseenter', stop); m.addEventListener('focusin', stop);
     }
