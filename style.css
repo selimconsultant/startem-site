@@ -349,3 +349,7 @@ h1,h2{text-wrap:balance}
 .seealso a:hover{text-decoration:underline}
 .related{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
 .related .cards{grid-template-columns:1fr}
+.meth .step[aria-selected="true"] .t{background:var(--lime);color:var(--ink)}
+.step:hover .t{color:var(--ink)}
+.meth .step[aria-selected="true"]::before{top:-31px}
+.meth .step:hover::before{top:-33px}
