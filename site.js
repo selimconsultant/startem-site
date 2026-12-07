@@ -24,7 +24,7 @@
 
   // Reveal blocks as they scroll into view
   if(!reduce && 'IntersectionObserver' in window){
-    var sel = '.sec .h2,.sec .lead,.row,.step,.acard,.svc,.pr,.xp>div,.gal figure,.contact-big a,.cta h2,.cta p,.quote,.prose';
+    var sel = '.ab-three>div,.tl li,.vision,.sec .h2,.sec .lead,.row,.step,.acard,.svc,.pr,.xp>div,.gal figure,.contact-big a,.cta h2,.cta p,.quote,.prose';
     var els = document.querySelectorAll(sel);
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -51,5 +51,18 @@
       });
       c.addEventListener('mouseleave', function(){ c.style.transform = ''; });
     });
+  }
+
+  // Lightbox for project gallery
+  var lb = document.querySelector('.lb');
+  if(lb && lb.showModal){
+    document.querySelectorAll('.gal figure').forEach(function(f){
+      f.tabIndex = 0;
+      function open(){ var i = f.querySelector('img'); lb.querySelector('img').src = i.src; lb.querySelector('img').alt = i.alt; lb.querySelector('p').textContent = f.querySelector('figcaption').textContent; lb.showModal(); }
+      f.addEventListener('click', open);
+      f.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } });
+    });
+    lb.querySelector('.lb-x').addEventListener('click', function(){ lb.close(); });
+    lb.addEventListener('click', function(e){ if(e.target === lb) lb.close(); });
   }
 })();
