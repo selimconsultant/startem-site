@@ -378,3 +378,4 @@ h1,h2{text-wrap:balance}
 .idname{margin-top:18px}
 .ab-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
 .idphoto{height:auto}
+.meth .step{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}.meth .step .t{margin-bottom:18px}
