@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><defs><pattern id="d" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#a7f3d0" opacity=".18"/></pattern></defs><rect width="1600" height="1000" fill="#1f5135"/><rect width="1600" height="1000" fill="url(#d)"/>
+<circle cx="260" cy="200" r="200" fill="#e9d8b0" opacity=".14"/>
+<rect x="380" y="460" width="840" height="420" rx="30" fill="#0f2a1c"/>
+<g transform="rotate(-8 800 360)"><rect x="560" y="140" width="480" height="560" rx="24" fill="#f7f5ef"/><rect x="600" y="190" width="300" height="34" rx="17" fill="#1f5135"/>
+<g fill="#0f2a1c" opacity=".22"><rect x="600" y="260" width="380" height="18" rx="9"/><rect x="600" y="296" width="340" height="18" rx="9"/><rect x="600" y="332" width="360" height="18" rx="9"/></g>
+<rect x="600" y="390" width="150" height="110" rx="16" fill="#a7f3d0"/><rect x="770" y="390" width="210" height="110" rx="16" fill="#e9d8b0"/></g>
+<rect x="340" y="560" width="920" height="340" rx="34" fill="#a7f3d0"/><rect x="700" y="660" width="200" height="40" rx="20" fill="#1f5135"/>
+<g fill="#f7f5ef"><circle cx="1240" cy="250" r="16"/><circle cx="1300" cy="320" r="10"/><circle cx="1210" cy="360" r="8"/></g>
+</svg>

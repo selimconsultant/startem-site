@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://startemconsulting.com/sitemap.xml
