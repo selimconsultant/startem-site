@@ -369,3 +369,4 @@ h1,h2{text-wrap:balance}
 .meth .step h3{transition:letter-spacing .3s}
 .meth .step[aria-selected="true"] h3::after{content:" ♪";color:var(--lime)}
 @media (prefers-reduced-motion:reduce){.mbar.auto span.cur i{animation:none;width:100%}}
+.mbar{margin-top:48px}.meth .steps{margin-top:0}
