@@ -370,3 +370,10 @@ h1,h2{text-wrap:balance}
 .meth .step[aria-selected="true"] h3::after{content:" ♪";color:var(--lime)}
 @media (prefers-reduced-motion:reduce){.mbar.auto span.cur i{animation:none;width:100%}}
 .mbar{margin-top:48px}.meth .steps{margin-top:0}
+/* portrait in About id card */
+.idin{padding:18px 18px 30px;min-height:0}
+.idphoto{width:100%;aspect-ratio:760/798;object-fit:cover;border-radius:28px;margin-bottom:6px;transition:transform .5s}
+.idcard:hover .idphoto{transform:scale(1.02)}
+.idin .idname,.idin .idrole,.idin .idtags{margin-left:14px;margin-right:14px}
+.idname{margin-top:18px}
+.ab-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
