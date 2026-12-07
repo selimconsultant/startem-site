@@ -93,4 +93,12 @@
     }, {rootMargin:'-40% 0px -55% 0px'});
     spies.forEach(function(a){ var el = document.getElementById(a.dataset.spy); if(el) so.observe(el); });
   }
+
+  // Expandable service items: definition + example
+  document.querySelectorAll('.xb').forEach(function(b){
+    b.addEventListener('click', function(){
+      var li = b.parentElement, open = !li.classList.contains('open');
+      li.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 })();
