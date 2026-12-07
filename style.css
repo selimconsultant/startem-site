@@ -189,3 +189,5 @@ img{max-width:100%;display:block}
 .row.rv{transition:opacity .7s ease var(--d,0ms),translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .25s}
 @media (max-width:900px){.finder{margin-left:0}.fcard{padding:26px}}
 @media (prefers-reduced-motion:reduce){.fres.pop{animation:none}.steps::after{transition:none}}
+h1,h2,h3,.quote,.sig{text-wrap:balance}
+p,li{text-wrap:pretty}
