@@ -1,4 +1,5 @@
 (function(){
+  document.documentElement.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -64,5 +65,32 @@
     });
     lb.querySelector('.lb-x').addEventListener('click', function(){ lb.close(); });
     lb.addEventListener('click', function(e){ if(e.target === lb) lb.close(); });
+  }
+
+  // Tabs on the services page
+  document.querySelectorAll('[data-tabs]').forEach(function(t){
+    var bs = t.querySelectorAll('[role=tab]'), ps = t.querySelectorAll('[role=tabpanel]');
+    function sel(n, focus){
+      bs.forEach(function(b, i){ b.setAttribute('aria-selected', i === n ? 'true' : 'false'); b.tabIndex = i === n ? 0 : -1; });
+      ps.forEach(function(p, i){ p.classList.toggle('on', i === n); });
+      if(focus) bs[n].focus();
+    }
+    bs.forEach(function(b, i){
+      b.addEventListener('click', function(){ sel(i); });
+      b.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowRight'){ e.preventDefault(); sel((i + 1) % bs.length, true); }
+        if(e.key === 'ArrowLeft'){ e.preventDefault(); sel((i - 1 + bs.length) % bs.length, true); }
+      });
+    });
+    sel(0); t.classList.add('ready');
+  });
+
+  // Highlight the pillar being read
+  var spies = document.querySelectorAll('[data-spy]');
+  if(spies.length && 'IntersectionObserver' in window){
+    var so = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ spies.forEach(function(a){ a.classList.toggle('on', a.dataset.spy === e.target.id); }); } });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    spies.forEach(function(a){ var el = document.getElementById(a.dataset.spy); if(el) so.observe(el); });
   }
 })();
