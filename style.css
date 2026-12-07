@@ -296,3 +296,8 @@ h1,h2{text-wrap:balance}
 .xd p:first-child{padding-top:12px;border-top:1px dashed var(--line)}
 .xd p:last-child{margin-bottom:18px;background:var(--gray);border-radius:12px;padding:10px 14px;color:var(--ink)}
 .xd b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:2px}
+.xv{margin:0 18px 18px;border-radius:14px;overflow:hidden;background:var(--gray)}
+.xv img{width:100%;aspect-ratio:600/340;object-fit:cover;display:block}
+.xv figcaption{font-size:12px;font-weight:700;color:var(--green);padding:8px 12px}
+.has-v .xp{background:var(--lime)}
+.has-v .xh{color:var(--green)}

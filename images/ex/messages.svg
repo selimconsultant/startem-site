@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340"><rect width="600" height="340" rx="0" fill="#f2f5f1"/><g stroke="#1f5135" stroke-width="3" fill="none"><path d="M300 110v40M300 150H120v40M300 150v40M300 150h180v40"/></g>
+<rect x="160" y="40" width="280" height="70" rx="35" fill="#1f5135"/>
+<g font-family="Outfit,Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="300" y="82" font-size="18" fill="#fff">Message pivot</text>
+<rect x="40" y="190" width="160" height="60" rx="18" fill="#a7f3d0"/><text x="120" y="226" font-size="15" fill="#0f2a1c">Clients</text>
+<rect x="220" y="190" width="160" height="60" rx="18" fill="#e9d8b0"/><text x="300" y="226" font-size="15" fill="#0f2a1c">Partenaires</text>
+<rect x="400" y="190" width="160" height="60" rx="18" fill="#0f2a1c"/><text x="480" y="226" font-size="15" fill="#fff">Recrues</text></g>
+<g fill="#0f2a1c" opacity=".2"><rect x="60" y="268" width="120" height="8" rx="4"/><rect x="240" y="268" width="120" height="8" rx="4"/><rect x="420" y="268" width="120" height="8" rx="4"/></g></svg>

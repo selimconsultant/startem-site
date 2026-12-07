@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340"><rect width="600" height="340" rx="0" fill="#f2f5f1"/><g font-family="Outfit,Arial,sans-serif" font-weight="700" font-size="20">
+<rect x="40" y="30" width="255" height="135" rx="18" fill="#1f5135"/><text x="62" y="66" fill="#a7f3d0">Forces</text>
+<rect x="305" y="30" width="255" height="135" rx="18" fill="#e9d8b0"/><text x="327" y="66" fill="#0f2a1c">Faiblesses</text>
+<rect x="40" y="175" width="255" height="135" rx="18" fill="#a7f3d0"/><text x="62" y="211" fill="#0f2a1c">Opportunités</text>
+<rect x="305" y="175" width="255" height="135" rx="18" fill="#0f2a1c"/><text x="327" y="211" fill="#fff">Menaces</text></g>
+<g fill="#fff" opacity=".5"><rect x="62" y="88" width="180" height="10" rx="5"/><rect x="62" y="108" width="140" height="10" rx="5"/><rect x="62" y="128" width="160" height="10" rx="5"/><rect x="327" y="233" width="180" height="10" rx="5"/><rect x="327" y="253" width="130" height="10" rx="5"/></g>
+<g fill="#0f2a1c" opacity=".35"><rect x="327" y="88" width="170" height="10" rx="5"/><rect x="327" y="108" width="120" height="10" rx="5"/><rect x="62" y="233" width="190" height="10" rx="5"/><rect x="62" y="253" width="150" height="10" rx="5"/><rect x="62" y="273" width="110" height="10" rx="5"/></g></svg>
