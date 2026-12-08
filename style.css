@@ -392,3 +392,17 @@ h1,h2{text-wrap:balance}
 .afig:hover{transform:translateY(-3px)}
 .afig img{width:100%;border-radius:18px;display:block}
 .afig figcaption{font-size:15px;line-height:1.5;color:var(--muted);padding:12px 8px 4px;font-weight:500}
+
+/* Method on phones: accordion, detail opens under the tapped step */
+@media (max-width:560px){
+.meth .mbar,.meth .mctrl{display:none}
+.meth .steps{gap:12px}
+.meth .step{padding-right:64px}
+.meth .step::after{content:"+";position:absolute;right:20px;top:24px;width:32px;height:32px;border-radius:50%;background:var(--gray);color:var(--ink);display:grid;place-items:center;font-size:22px;font-weight:600;line-height:1;transition:transform .3s}
+.meth .step[aria-selected="true"]::after{content:"–";background:var(--lime)}
+.meth .steps .mpanel{margin-top:0;margin-bottom:10px}
+.meth .step[aria-selected="true"]{transform:none}
+}
+/* Same eyebrow and same title size at the top of every page */
+.hero .chip,.phero .label,.ab-hero .label{display:inline-flex;align-items:center;font-size:15px;font-weight:700;line-height:1.6;padding:8px 16px;margin:0 0 28px;max-width:none;background:var(--orange-l);color:var(--ink);border-radius:999px}
+.hero h1,.phero h1,.ab-hero h1{font-size:clamp(50px,7.6vw,108px);line-height:1.02;letter-spacing:-.035em}

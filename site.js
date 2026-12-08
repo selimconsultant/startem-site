@@ -131,11 +131,16 @@
   // Interactive method (4 temps): click, arrows, gentle autoplay until the visitor interacts
   document.querySelectorAll('[data-meth]').forEach(function(m){
     var bs = m.querySelectorAll('.step'), ps = m.querySelectorAll('.mpanel'), steps = m.querySelector('.steps'), cnt = m.querySelector('.mcount');
-    var cur = 0, timer = null, n = bs.length;
+    var cur = 0, timer = null, n = bs.length, ctrl = m.querySelector('.mctrl');
+    var phone = window.matchMedia('(max-width: 560px)');
+    phone.addEventListener && phone.addEventListener('change', function(){ go(cur); });
     function go(i, focus){
       cur = (i + n) % n;
       bs.forEach(function(b, k){ b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); b.tabIndex = k === cur ? 0 : -1; b.classList.toggle('done', k < cur); });
       ps.forEach(function(p, k){ p.classList.toggle('on', k === cur); });
+      // On phones the detail opens right under the tapped step (accordion)
+      if(phone.matches){ steps.insertBefore(ps[cur], bs[cur].nextSibling); }
+      else if(ps[0].parentNode === steps){ ps.forEach(function(p){ m.insertBefore(p, ctrl); }); }
       var segs = m.querySelectorAll('.mbar span');
       segs.forEach(function(sg, k){ sg.classList.toggle('done', k < cur); sg.classList.remove('cur'); });
       if(segs[cur]){ void segs[cur].offsetWidth; segs[cur].classList.add('cur'); }
@@ -145,7 +150,10 @@
     var bar = m.querySelector('.mbar');
     function stop(){ if(timer){ clearInterval(timer); timer = null; } if(bar) bar.classList.remove('auto'); }
     bs.forEach(function(b, k){
-      b.addEventListener('click', function(){ stop(); go(k); });
+      b.addEventListener('click', function(){
+        stop(); go(k);
+        if(phone.matches){ var r = b.getBoundingClientRect(); if(r.top < 70 || r.top > window.innerHeight * .5){ window.scrollTo({top: window.scrollY + r.top - 90, behavior: reduce ? 'auto' : 'smooth'}); } }
+      });
       b.addEventListener('keydown', function(e){
         if(e.key === 'ArrowRight'){ e.preventDefault(); stop(); go(cur + 1, true); }
         if(e.key === 'ArrowLeft'){ e.preventDefault(); stop(); go(cur - 1, true); }
@@ -154,7 +162,7 @@
     m.querySelector('.mnext').addEventListener('click', function(){ stop(); go(cur + 1); });
     m.querySelector('.mprev').addEventListener('click', function(){ stop(); go(cur - 1); });
     go(0);
-    if(!reduce && 'IntersectionObserver' in window){
+    if(!reduce && !phone.matches && 'IntersectionObserver' in window){
       new IntersectionObserver(function(en, o){
         if(en[0].isIntersecting){ o.disconnect(); if(bar) bar.classList.add('auto'); go(cur); timer = setInterval(function(){ go(cur + 1); }, 4500); }
       }, {threshold:.5}).observe(m);
