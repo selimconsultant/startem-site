@@ -18,55 +18,55 @@
   ];
 
   var P = {
-    rebelle: {n: 'Le Rebelle', s: 'Vous bousculez les habitudes de votre secteur.',
+    rebelle: {t: 'Elle bouscule les habitudes de son secteur.', m: 'faire du bruit sans toujours fidéliser', n: 'Le Rebelle', s: 'Vous bousculez les habitudes de votre secteur.',
       p: 'Votre entreprise ne fait rien comme les autres, et c’est voulu. On vous remarque, on parle de vous, et vos clients aiment l’idée de sortir du lot avec vous.',
       f: ['Vous êtes mémorable', 'Vous attirez les clients lassés du « comme d’habitude »'],
       a: 'Faire du bruit sans fidéliser. On vous découvre avec plaisir, mais on ne sait pas toujours pourquoi revenir.',
       c: ['Écrivez noir sur blanc ce contre quoi vous vous battez : c’est votre meilleur message.', 'Ajoutez une preuve rassurante à chaque prise de parole audacieuse (un avis, un chiffre, une garantie).'],
       l: 'Transformer votre audace en fidélité'},
-    createur: {n: 'Le Créateur', s: 'Votre style se reconnaît au premier coup d’œil.',
+    createur: {t: 'Son style se reconnaît au premier coup d’œil.', m: 'soigner la forme au point d’oublier de dire clairement ce que je vends', n: 'Le Créateur', s: 'Votre style se reconnaît au premier coup d’œil.',
       p: 'Vous avez du goût et une patte. Vos clients viennent autant pour ce que vous faites que pour la façon dont vous le faites.',
       f: ['Une identité forte et cohérente', 'Des clients qui deviennent fans'],
       a: 'Soigner la forme et oublier de dire clairement ce que vous vendez, à qui, et à quel prix d’effort.',
       c: ['Vérifiez qu’un inconnu comprend votre offre en 5 secondes sur votre site.', 'Racontez les coulisses : votre façon de créer est un contenu en soi.'],
       l: 'Rendre votre offre aussi claire que votre style'},
-    bienveillant: {n: 'Le Bienveillant', s: 'Vous prenez soin des gens avant de leur vendre.',
+    bienveillant: {t: 'Elle prend soin des gens avant de leur vendre.', m: 'ne jamais oser parler de mes résultats', n: 'Le Bienveillant', s: 'Vous prenez soin des gens avant de leur vendre.',
       p: 'L’écoute et l’attention sont au cœur de votre entreprise. On se sent compris chez vous, et vos clients vous recommandent volontiers.',
       f: ['Une confiance très forte', 'Un bouche-à-oreille naturel'],
       a: 'Ne jamais oser parler de vos résultats. Par modestie, vous laissez des concurrents moins bons occuper le terrain.',
       c: ['Demandez à 3 clients un avis écrit cette semaine, et affichez-les.', 'Parlez des changements concrets que vous apportez, pas seulement de votre attention.'],
       l: 'Assumer vos résultats sans perdre votre douceur'},
-    voisin: {n: 'Le Voisin', s: 'On vous connaît, on vous fait confiance, on revient.',
+    voisin: {t: 'Proche et fidèle, on y revient toujours.', m: 'compter sur le bouche-à-oreille et oublier les nouveaux clients', n: 'Le Voisin', s: 'On vous connaît, on vous fait confiance, on revient.',
       p: 'Votre entreprise est proche, accessible et fidèle. Vos clients vous connaissent par votre prénom, et ils reviennent depuis des années.',
       f: ['Une clientèle fidèle', 'Une image chaleureuse et sincère'],
       a: 'Compter sur le bouche-à-oreille et oublier les nouveaux clients : un inconnu ne trouve rien qui lui dise pourquoi vous plutôt qu’un autre.',
       c: ['Mettez votre visage et votre histoire en avant, en ligne comme sur place.', 'Faites la liste de ce que vos clients fidèles disent de vous : c’est votre message.'],
       l: 'Faire venir de nouveaux clients sans perdre votre âme'},
-    pilier: {n: 'Le Pilier', s: 'On vient chez vous parce qu’on sait que ce sera bien fait.',
+    pilier: {t: 'On sait que ce sera bien fait.', m: 'devenir invisible à force d’être sérieux', n: 'Le Pilier', s: 'On vient chez vous parce qu’on sait que ce sera bien fait.',
       p: 'Sérieux, fiable, solide : votre entreprise rassure. Vous tenez vos promesses, et vos clients le savent.',
       f: ['Une réputation de sérieux', 'Des clients rassurés'],
       a: 'Devenir invisible à force d’être sérieux. On vous fait confiance, mais on vous oublie quand il s’agit de recommander quelqu’un.',
       c: ['Trouvez un détail qui vous rend unique et répétez-le partout.', 'Montrez votre savoir-faire en images : les coulisses rassurent et marquent les esprits.'],
       l: 'Rester rassurant tout en devenant mémorable'},
-    expert: {n: 'L’Expert', s: 'Vous savez, et vous expliquez.',
+    expert: {t: 'Elle sait, et elle explique.', m: 'parler technique à des clients qui veulent surtout être rassurés', n: 'L’Expert', s: 'Vous savez, et vous expliquez.',
       p: 'Votre force, c’est la maîtrise. On vient vous voir pour votre savoir, vos conseils et votre précision.',
       f: ['Une crédibilité forte', 'Des clients qui vous écoutent'],
       a: 'Parler technique à des clients qui veulent simplement être rassurés. Ce qui est évident pour vous ne l’est pas pour eux.',
       c: ['Relisez votre site comme un client débutant et chassez le jargon.', 'Partagez un conseil utile par semaine : votre expertise devient visible.'],
       l: 'Rendre votre expertise simple et désirable'},
-    champion: {n: 'Le Champion', s: 'Vous visez la performance et vous le montrez.',
+    champion: {t: 'Elle vise la performance et le montre.', m: 'paraître froid à force de parler performance', n: 'Le Champion', s: 'Vous visez la performance et vous le montrez.',
       p: 'Résultats, efficacité, exigence : votre entreprise avance vite et bien. Vos clients viennent chercher de la performance.',
       f: ['Des résultats concrets à montrer', 'Une image d’efficacité'],
       a: 'Paraître froid ou arrogant. À force de parler performance, on oublie les personnes derrière.',
       c: ['Montrez l’équipe et les clients derrière les chiffres.', 'Racontez un échec surmonté : cela rend votre réussite crédible et humaine.'],
       l: 'Ajouter de la chaleur à votre performance'},
-    visionnaire: {n: 'Le Visionnaire', s: 'Vous voyez avant les autres où va votre métier.',
+    visionnaire: {t: 'Elle voit avant les autres où va son métier.', m: 'être trop en avance pour être compris', n: 'Le Visionnaire', s: 'Vous voyez avant les autres où va votre métier.',
       p: 'Vous avez toujours un coup d’avance. Votre entreprise innove, anticipe et entraîne ses clients vers ce qui vient.',
       f: ['Une longueur d’avance', 'Une image moderne et inspirante'],
       a: 'Être trop en avance pour être compris. Vos clients ne voient pas toujours ce que votre nouveauté change pour eux, aujourd’hui.',
       c: ['Traduisez chaque innovation en bénéfice concret, en une phrase.', 'Prenez la parole sur l’avenir de votre secteur : vous êtes légitime pour le faire.'],
       l: 'Faire comprendre votre vision dès aujourd’hui'},
-    cameleon: {n: 'Le Caméléon', s: 'Vous essayez de plaire à tout le monde.',
+    cameleon: {t: 'Elle s’adapte à tout le monde.', m: 'vouloir plaire à tous, au risque qu’on ne se souvienne pas de moi', n: 'Le Caméléon', s: 'Vous essayez de plaire à tout le monde.',
       p: 'Votre entreprise sait s’adapter à chaque client, et c’est une vraie qualité. Mais vos réponses montrent une personnalité encore floue.',
       f: ['Une grande capacité d’adaptation', 'Tout reste possible pour votre image'],
       a: 'Personne ne se souvient de vous. Une marque qui parle à tout le monde ne parle vraiment à personne.',
@@ -145,6 +145,53 @@
     return s;
   }
 
+
+  function wrap(c, text, x, y, maxW, lh){
+    var words = text.split(' '), line = '', lines = [];
+    words.forEach(function(w){ var t = line ? line + ' ' + w : w; if(c.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; });
+    if(line) lines.push(line);
+    // pas de petit mot en fin de ligne
+    for(var i = 0; i < lines.length - 1; i++){ var m = lines[i].match(/ (de|des|du|et|à|au|en|la|le|les|un|une|ou|vos|votre|ce|se)$/); if(m){ lines[i] = lines[i].slice(0, -m[0].length); lines[i + 1] = m[1] + ' ' + lines[i + 1]; } }
+    lines.forEach(function(l, i){ c.fillText(l, x, y + i * lh); });
+    return y + lines.length * lh;
+  }
+  function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function drawCard(cv, p, px, py, meter){
+    var c = cv.getContext('2d');
+    var go = function(logo){
+      var F = "'Outfit', sans-serif";
+      c.fillStyle = '#fff'; c.fillRect(0, 0, 1080, 1350);
+      c.save(); c.translate(940, 60); c.rotate(12 * Math.PI / 180); c.fillStyle = '#a7f3d0'; rr(c, -140, -140, 320, 320, 64); c.fill(); c.restore();
+      if(logo){ var lh = 64, lw = logo.width * lh / logo.height; c.drawImage(logo, 80, 80, lw, lh); }
+      c.fillStyle = '#0f2a1c'; c.font = '700 30px ' + F; c.fillText('Startem Consulting', logo ? 80 + 30 : 80, 124);
+      c.fillStyle = '#FFEEDF'; rr(c, 80, 210, 380, 56, 28); c.fill();
+      c.fillStyle = '#0f2a1c'; c.font = '700 26px ' + F; c.fillText('Mon entreprise est…', 106, 247);
+      c.fillStyle = '#1f5135'; c.font = '800 112px ' + F; var yy = wrap(c, p.n, 76, 390, 920, 112);
+      c.fillStyle = '#0f2a1c'; c.font = '700 38px ' + F; yy = wrap(c, p.t, 80, yy + 10, 900, 50);
+      // carte
+      var mx = 80, my = yy + 40, mw = 920, mh = 1350 - my - 200;
+      c.fillStyle = '#f2f5f1'; rr(c, mx, my, mw, mh, 36); c.fill();
+      var cx = mx + mw / 2, cy = my + mh / 2, Rx = mw / 2 - 230, Ry = mh / 2 - 90;
+      c.strokeStyle = '#cfd8d2'; c.lineWidth = 3; c.beginPath(); c.moveTo(mx + 210, cy); c.lineTo(mx + mw - 220, cy); c.moveTo(cx, my + 60); c.lineTo(cx, my + mh - 60); c.stroke();
+      c.fillStyle = '#4b5f53'; c.font = '700 26px ' + F; c.textAlign = 'center';
+      c.fillText('Audace', cx, my + 40); c.fillText('Tradition', cx, my + mh - 18);
+      c.textAlign = 'left'; c.fillText('Raison', mx + 24, cy - 14); c.textAlign = 'right'; c.fillText('Émotion', mx + mw - 24, cy - 14); c.textAlign = 'left';
+      var dx = cx + px * Rx, dy = cy - py * Ry;
+      c.fillStyle = 'rgba(255,140,66,.25)'; c.beginPath(); c.arc(dx, dy, 34, 0, 7); c.fill();
+      c.fillStyle = '#1f5135'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.arc(dx, dy, 18, 0, 7); c.fill(); c.stroke();
+      c.fillStyle = '#0f2a1c'; c.font = '700 24px ' + F; var mwid = c.measureText(meter).width + 44;
+      c.fillStyle = '#0f2a1c'; rr(c, mx + 24, my + 24, mwid, 50, 25); c.fill(); c.fillStyle = '#fff'; c.fillText(meter, mx + 46, my + 58);
+      // pied
+      c.fillStyle = '#FF8C42'; rr(c, 80, 1200, 920, 90, 45); c.fill();
+      c.fillStyle = '#fff'; c.font = '700 31px ' + F; c.textAlign = 'center'; c.fillText('Et la vôtre ? Faites le test : startemconsulting.com/test', 540, 1257); c.textAlign = 'left';
+    };
+    var img = new Image();
+    var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("800 112px 'Outfit'"), document.fonts.load("700 30px 'Outfit'")]).catch(function(){}) : Promise.resolve();
+    img.onload = function(){ ready.then(function(){ go(img); }); };
+    img.onerror = function(){ ready.then(function(){ go(null); }); };
+    img.src = '/images/logo-vert.png';
+  }
+
   function result(){
     var sx = 0, sy = 0, mx = 0, my = 0;
     Q.forEach(function(q, i){
@@ -203,22 +250,45 @@
     cta.appendChild(acts);
     r.appendChild(cta);
 
-    var share = el('div', 'qz-share');
-    share.appendChild(el('span', null, 'Partagez votre profil :'));
-    var url = location.origin + '/test';
-    var li = el('a', 'qz-sbtn', 'LinkedIn'); li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url); li.target = '_blank'; li.rel = 'noopener';
-    share.appendChild(li);
-    var cp = el('button', 'qz-sbtn', 'Copier le lien'); cp.type = 'button';
-    cp.addEventListener('click', function(){
-      var t = 'Mon entreprise est « ' + p.n + ' ». Et la vôtre ? ' + url;
-      if(navigator.share){ navigator.share({title: 'Si votre entreprise était une personne…', text: t, url: url}).catch(function(){}); return; }
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ cp.textContent = 'Lien copié'; }, function(){});
-    });
-    share.appendChild(cp);
+    var url = location.origin + '/test/' + k;
+    var post = 'J’ai fait le test « Si votre entreprise était une personne… » de Startem Consulting.\n\n'
+      + 'Verdict : mon entreprise est ' + p.n + '. ' + p.t + '\n\n'
+      + 'Mon angle mort ? ' + p.m.charAt(0).toUpperCase() + p.m.slice(1) + '. Ça pique, mais c’est assez juste.\n\n'
+      + '10 questions, 2 minutes. Et la vôtre, elle serait qui ?\n'
+      + '→ ' + url + '\n\n#communication #marque #entrepreneuriat';
+
+    var sh = el('div', 'qz-sharebox');
+    sh.appendChild(el('h3', null, 'Partagez votre profil sur LinkedIn'));
+    var cols = el('div', 'qz-sharecols');
+    var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; cv.className = 'qz-cardimg';
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Votre carte de profil : ' + p.n);
+    cols.appendChild(cv);
+    var right = el('div', 'qz-sharetxt');
+    var ta = document.createElement('textarea'); ta.value = post; ta.rows = 11; ta.setAttribute('aria-label', 'Texte du post LinkedIn');
+    right.appendChild(ta);
+    var btns = el('div', 'qz-sbtns');
+    var li = el('a', 'btn qz-li', 'Publier sur LinkedIn');
+    li.target = '_blank'; li.rel = 'noopener';
+    li.href = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(post);
+    li.addEventListener('click', function(){ li.href = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(ta.value); if(navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(function(){}); });
+    btns.appendChild(li);
+    var dl = el('button', 'qz-sbtn', 'Télécharger ma carte'); dl.type = 'button';
+    dl.addEventListener('click', function(){ var a = document.createElement('a'); a.download = 'mon-profil-startem-' + k + '.png'; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); });
+    btns.appendChild(dl);
+    var cp = el('button', 'qz-sbtn', 'Copier le texte'); cp.type = 'button';
+    cp.addEventListener('click', function(){ (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(function(){ cp.textContent = 'Texte copié'; }, function(){ ta.select(); }); });
+    btns.appendChild(cp);
+    right.appendChild(btns);
+    right.appendChild(el('p', 'qz-tip', 'Astuce : téléchargez votre carte et ajoutez-la en image à votre post, il sera beaucoup plus vu.'));
+    cols.appendChild(right);
+    sh.appendChild(cols);
+    r.appendChild(sh);
+    drawCard(cv, p, x, y, k === 'cameleon' ? 'Personnalité encore floue' : (strength > 0.7 ? 'Personnalité très affirmée' : 'Personnalité bien présente'));
+
     var again = el('button', 'qz-sbtn qz-again', 'Refaire le test'); again.type = 'button';
     again.addEventListener('click', start);
-    share.appendChild(again);
-    r.appendChild(share);
+    var ag = el('div', 'qz-share'); ag.appendChild(again);
+    r.appendChild(ag);
 
     stage.appendChild(r);
     h.focus({preventScroll: true});

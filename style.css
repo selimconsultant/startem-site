@@ -546,3 +546,15 @@ h1,h2,h3{line-height:1.12}
 @media (max-width:900px){.header .nav .pill-test{text-align:center;padding:14px 22px;margin-top:4px}}
 .nav .pill-test,.nav .pill-test:hover{color:#fff;font-weight:700}
 .nav a.pill-test,.nav a.pill-test:hover,.nav a.pill-test:focus,.nav a.pill-test:active,.nav a.pill-test:visited,.nav a.pill-test[aria-current]{color:#fff}
+/* ---- Partage LinkedIn du test */
+.qz-sharebox{margin-top:18px;background:#fff;border-radius:26px;padding:26px 28px}
+.qz-sharebox h3{font-size:20px;margin:0 0 18px}
+.qz-sharecols{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:start}
+.qz-cardimg{width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(15,42,28,.12)}
+.qz-sharetxt textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.5;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:14px 16px;resize:vertical;background:var(--gray)}
+.qz-sharetxt textarea:focus{outline:none;border-color:var(--orange)}
+.qz-sbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.qz-li{padding:13px 24px}
+.qz-tip{font-size:14px;color:var(--muted);margin:12px 0 0}
+@media (max-width:900px){.qz-sharecols{grid-template-columns:1fr}.qz-cardimg{max-width:320px}}
+@media (max-width:560px){.qz-sharebox{padding:22px 18px}}
