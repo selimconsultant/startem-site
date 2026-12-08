@@ -16,8 +16,8 @@ img{max-width:100%;display:block}
 .chip{display:inline-block;background:var(--lime);padding:8px 16px;border-radius:999px;font-weight:600;font-size:15px;margin-bottom:28px}
 .h2{font-size:clamp(40px,5.2vw,72px);max-width:17ch}
 .lead{font-size:20px;max-width:56ch;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:17px 30px;border-radius:999px;border:2px solid var(--green);transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:4px 4px 0 var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:var(--ink);text-decoration:none;font-weight:700;padding:17px 30px;border-radius:999px;border:2px solid var(--orange);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:4px 4px 0 var(--green)}
 .btn-line{background:transparent;color:var(--ink);border:2px solid currentColor}
 .btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(4px)}
 /* header */
@@ -31,8 +31,9 @@ img{max-width:100%;display:block}
 .nav a{text-decoration:none}
 .nav a:hover,.nav a[aria-current]{color:var(--green-d)}
 .nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--orange)}
-.nav .pill{background:var(--green);color:#fff;padding:12px 22px;border-radius:999px}
+.nav .pill{background:var(--orange);color:var(--ink);padding:12px 22px;border-radius:999px}
 .nav .pill:hover{background:var(--ink);color:#fff}
+.nav .pill[aria-current]{text-decoration:none}
 .menu-btn{display:none}
 @media (max-width:900px){
 .header .wrap{flex-wrap:nowrap;padding-top:12px;padding-bottom:12px;position:relative}
@@ -97,7 +98,7 @@ img{max-width:100%;display:block}
 .cta h2{color:#fff;font-size:clamp(48px,7vw,108px);line-height:1.05;max-width:13ch}
 .cta em{color:var(--lime)}
 .cta p{font-size:21px;max-width:46ch;margin:28px 0 40px}
-.cta .btn{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.cta .btn{background:var(--orange);color:var(--ink);border-color:var(--orange)}
 .cta .btn:hover{box-shadow:4px 4px 0 var(--lime)}
 .cta .mark{position:absolute;right:8%;top:50%;transform:translateY(-50%);height:80%;width:auto;opacity:.14;pointer-events:none}
 /* page hero */
