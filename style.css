@@ -539,3 +539,8 @@ h1,h2,h3{line-height:1.12}
 @media (min-width:901px) and (max-width:1000px){.nav{gap:6px 14px;font-size:14.5px}.brand{font-size:17px}}
 @media (hover:none){.qz-opt:hover{transform:none;box-shadow:none;border-color:transparent}}
 @media (max-width:900px){.qt-dots{display:none}.qtease{padding-top:36px}}
+.nav .pill-test{background:var(--orange);color:var(--ink);padding:12px 22px;border-radius:999px;transition:background .2s,transform .2s}
+.nav .pill-test:hover{background:var(--orange-d);color:var(--ink);transform:translateY(-2px)}
+.nav .pill-test[aria-current]{text-decoration:none;box-shadow:0 0 0 3px var(--orange-l)}
+@media (min-width:901px) and (max-width:1240px){.nav .pill-test{padding:10px 18px}}
+@media (max-width:900px){.header .nav .pill-test{text-align:center;padding:14px 22px;margin-top:4px}}
