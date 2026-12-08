@@ -159,31 +159,55 @@
   function drawCard(cv, p, px, py, meter){
     var c = cv.getContext('2d');
     var go = function(logo){
-      var F = "'Outfit', sans-serif";
-      c.fillStyle = '#fff'; c.fillRect(0, 0, 1080, 1350);
-      c.save(); c.translate(940, 60); c.rotate(12 * Math.PI / 180); c.fillStyle = '#a7f3d0'; rr(c, -140, -140, 320, 320, 64); c.fill(); c.restore();
-      if(logo){ var lh = 64, lw = logo.width * lh / logo.height; c.drawImage(logo, 80, 80, lw, lh); }
-      c.fillStyle = '#0f2a1c'; c.font = '700 30px ' + F; c.fillText('Startem Consulting', logo ? 80 + 30 : 80, 124);
-      c.fillStyle = '#FFEEDF'; rr(c, 80, 210, 380, 56, 28); c.fill();
-      c.fillStyle = '#0f2a1c'; c.font = '700 26px ' + F; c.fillText('Mon entreprise est…', 106, 247);
-      c.fillStyle = '#1f5135'; c.font = '800 112px ' + F; var yy = wrap(c, p.n, 76, 390, 920, 112);
-      c.fillStyle = '#0f2a1c'; c.font = '700 38px ' + F; yy = wrap(c, p.t, 80, yy + 10, 900, 50);
-      // carte
-      var mx = 80, my = yy + 40, mw = 920, mh = 1350 - my - 200;
-      c.fillStyle = '#f2f5f1'; rr(c, mx, my, mw, mh, 36); c.fill();
-      var cx = mx + mw / 2, cy = my + mh / 2, Rx = mw / 2 - 230, Ry = mh / 2 - 90;
-      c.strokeStyle = '#cfd8d2'; c.lineWidth = 3; c.beginPath(); c.moveTo(mx + 210, cy); c.lineTo(mx + mw - 220, cy); c.moveTo(cx, my + 60); c.lineTo(cx, my + mh - 60); c.stroke();
-      c.fillStyle = '#4b5f53'; c.font = '700 26px ' + F; c.textAlign = 'center';
-      c.fillText('Audace', cx, my + 40); c.fillText('Tradition', cx, my + mh - 18);
-      c.textAlign = 'left'; c.fillText('Raison', mx + 24, cy - 14); c.textAlign = 'right'; c.fillText('Émotion', mx + mw - 24, cy - 14); c.textAlign = 'left';
+      var F = "'Outfit', sans-serif", W = 1080, M = 64, IW = W - 2 * M;
+      c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+      c.fillStyle = '#fff'; c.fillRect(0, 0, W, 1350);
+      c.save(); c.translate(960, 40); c.rotate(12 * Math.PI / 180); c.fillStyle = '#a7f3d0'; rr(c, -130, -130, 300, 300, 60); c.fill(); c.restore();
+      var bx = M;
+      if(logo){ var lh = 56, lw = logo.width * lh / logo.height; c.drawImage(logo, M, 60, lw, lh); bx = M + lw + 14; }
+      c.fillStyle = '#0f2a1c'; c.font = '700 28px ' + F; c.fillText('Startem Consulting', bx, 99);
+      c.fillStyle = '#FFEEDF'; rr(c, M, 162, 330, 52, 26); c.fill();
+      c.fillStyle = '#0f2a1c'; c.font = '700 25px ' + F; c.fillText('Mon entreprise est…', M + 24, 197);
+      c.fillStyle = '#1f5135'; c.font = '800 104px ' + F; var yy = wrap(c, p.n, M - 4, 318, IW, 104);
+      c.fillStyle = '#0f2a1c'; c.font = '600 34px ' + F; yy = wrap(c, p.t, M, yy - 30, IW, 44);
+      // cartouche forces
+      var y0 = yy + 22, hh = 320, lw2 = 530, rw = IW - lw2 - 22;
+      c.fillStyle = '#1f5135'; rr(c, M, y0, lw2, hh, 32); c.fill();
+      c.fillStyle = '#a7f3d0'; c.font = '700 24px ' + F; c.fillText('MES FORCES', M + 34, y0 + 56);
+      var fy = y0 + 112;
+      p.f.forEach(function(t){ c.fillStyle = '#a7f3d0'; c.beginPath(); c.arc(M + 44, fy - 11, 8, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = '700 32px ' + F; fy = wrap(c, t, M + 68, fy, lw2 - 100, 40) + 34; });
+      // cartouche carte
+      var rx0 = M + lw2 + 22;
+      c.fillStyle = '#f2f5f1'; rr(c, rx0, y0, rw, hh, 32); c.fill();
+      c.fillStyle = '#4b5f53'; c.font = '700 24px ' + F; c.fillText('MA PLACE', rx0 + 30, y0 + 56);
+      var cx = rx0 + rw / 2, top0 = y0 + 92, bot0 = y0 + hh - 48, cy = (top0 + bot0) / 2, Rx = rw / 2 - 70, Ry = (bot0 - top0) / 2 - 22;
+      c.strokeStyle = '#cfd8d2'; c.lineWidth = 3; c.beginPath(); c.moveTo(rx0 + 30, cy); c.lineTo(rx0 + rw - 30, cy); c.moveTo(cx, top0); c.lineTo(cx, bot0); c.stroke();
+      c.fillStyle = '#4b5f53'; c.font = '700 18px ' + F; c.textAlign = 'center';
+      c.fillText('Audace', cx, top0 - 10); c.fillText('Tradition', cx, bot0 + 26);
+      c.textAlign = 'left'; c.fillText('Raison', rx0 + 30, cy - 12); c.textAlign = 'right'; c.fillText('Émotion', rx0 + rw - 30, cy - 12); c.textAlign = 'left';
       var dx = cx + px * Rx, dy = cy - py * Ry;
-      c.fillStyle = 'rgba(255,140,66,.25)'; c.beginPath(); c.arc(dx, dy, 34, 0, 7); c.fill();
-      c.fillStyle = '#1f5135'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.arc(dx, dy, 18, 0, 7); c.fill(); c.stroke();
-      c.fillStyle = '#0f2a1c'; c.font = '700 24px ' + F; var mwid = c.measureText(meter).width + 44;
-      c.fillStyle = '#0f2a1c'; rr(c, mx + 24, my + 24, mwid, 50, 25); c.fill(); c.fillStyle = '#fff'; c.fillText(meter, mx + 46, my + 58);
-      // pied
-      c.fillStyle = '#FF8C42'; rr(c, 80, 1200, 920, 90, 45); c.fill();
-      c.fillStyle = '#fff'; c.font = '700 31px ' + F; c.textAlign = 'center'; c.fillText('Et la vôtre ? Faites le test : startemconsulting.com/test', 540, 1257); c.textAlign = 'left';
+      c.fillStyle = 'rgba(255,140,66,.3)'; c.beginPath(); c.arc(dx, dy, 26, 0, 7); c.fill();
+      c.fillStyle = '#1f5135'; c.strokeStyle = '#fff'; c.lineWidth = 5; c.beginPath(); c.arc(dx, dy, 14, 0, 7); c.fill(); c.stroke();
+      // cartouche angle mort, caché
+      var y1 = y0 + hh + 22, ah = 214;
+      c.fillStyle = '#FFEEDF'; rr(c, M, y1, IW, ah, 32); c.fill();
+      c.fillStyle = '#E8701F'; c.font = '700 24px ' + F; c.fillText('MON ANGLE MORT', M + 34, y1 + 56);
+      // cadenas
+      var lx = M + IW - 76, ly = y1 + 34;
+      c.strokeStyle = '#E8701F'; c.lineWidth = 6; c.beginPath(); c.arc(lx + 20, ly + 22, 14, Math.PI, 0); c.stroke();
+      c.fillStyle = '#E8701F'; rr(c, lx, ly + 20, 40, 32, 7); c.fill();
+      c.fillStyle = '#f6c7a3';
+      [[IW - 160, 0], [IW - 300, 40]].forEach(function(b){ rr(c, M + 34, y1 + 84 + b[1], b[0], 22, 11); c.fill(); });
+      c.fillStyle = '#0f2a1c'; c.font = '600 26px ' + F; c.fillText('Caché. Faites le test pour découvrir le vôtre.', M + 34, y1 + 186);
+      // conclusion
+      var y2 = y1 + ah + 22, bh = 1350 - M - y2;
+      c.fillStyle = '#0f2a1c'; rr(c, M, y2, IW, bh, 32); c.fill();
+      c.fillStyle = '#fff'; c.font = '800 46px ' + F; c.textAlign = 'center';
+      c.fillText('Et votre entreprise, elle serait qui ?', W / 2, y2 + bh / 2 - 30);
+      var pw = 760, ph = 64, pxl = (W - pw) / 2, pyl = y2 + bh / 2 + 6;
+      c.fillStyle = '#FF8C42'; rr(c, pxl, pyl, pw, ph, 32); c.fill();
+      c.fillStyle = '#fff'; c.font = '700 28px ' + F; c.fillText('Le test en 2 minutes → startemconsulting.com/test', W / 2, pyl + 42);
+      c.textAlign = 'left';
     };
     var img = new Image();
     var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("800 112px 'Outfit'"), document.fonts.load("700 30px 'Outfit'")]).catch(function(){}) : Promise.resolve();
