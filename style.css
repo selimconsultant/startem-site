@@ -426,3 +426,8 @@ h1,h2,h3{line-height:1.12}
 .mpanel{gap:10px}
 }
 @media (max-width:560px){.phero p{font-size:18px}}
+/* Closing call to action: calmer title */
+.cta{padding:96px 0}
+.cta h2{font-size:clamp(34px,4.6vw,66px);line-height:1.1;max-width:20ch}
+.cta p{font-size:19px;margin:22px 0 34px}
+@media (max-width:560px){.cta{padding:72px 0}.cta h2{font-size:32px;line-height:1.14}.cta p{font-size:17px}}
