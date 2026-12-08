@@ -574,3 +574,5 @@ h1,h2,h3{line-height:1.12}
 }
 @media (max-width:900px){.header .wrap{column-gap:12px}.brand{white-space:nowrap}.hdr-test{margin-right:0}}
 @media (max-width:420px){.brand{font-size:16px}.brand img{height:36px;width:auto}.hdr-test{padding:9px 14px;font-size:14px}}
+.hero h1 + .actions{margin-top:40px}@media (max-width:560px){.hero h1 + .actions{margin-top:28px}}
+@media (max-width:560px){.hero .sub{display:none}.hero .sub + .actions{margin-top:28px}}
