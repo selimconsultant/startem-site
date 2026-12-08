@@ -726,3 +726,5 @@ button.btn,.cf-go .btn,.qz-start{font-family:inherit}
 @media (max-width:560px){.idphoto{width:170px;height:170px;border-radius:26px}.idbadge{height:52px;right:-18px}}
 .tq-m{display:flex;align-items:center;gap:12px}
 .tq-me{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--orange)}
+.h2-wink{display:inline-block;font-family:'Outfit',sans-serif;font-size:16px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--muted);font-style:italic;vertical-align:middle;margin-left:6px}
+@media (max-width:560px){.h2-wink{display:block;margin:10px 0 0;font-size:15px}}
