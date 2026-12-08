@@ -663,3 +663,59 @@ h1,h2,h3{line-height:1.12}
 .cform [hidden],.cf-ok[hidden],.cf-err[hidden]{display:none!important}
 [data-accall]{font:inherit;font-weight:700;cursor:pointer}
 button.btn,.cf-go .btn,.qz-start{font-family:inherit}
+/* ---- Formulaire v2 : plus de couleur */
+.cform{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(140deg,#FFEEDF 0%,#fff7ef 38%,#e9fbf2 100%);border:2px solid #fff;box-shadow:0 30px 70px rgba(15,42,28,.10);padding:40px 48px 44px}
+.cf-deco{position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.cf-deco.d1{width:300px;height:300px;right:-90px;top:-110px;background:radial-gradient(circle,#FFB37A 0%,rgba(255,179,122,0) 70%);opacity:.7}
+.cf-deco.d2{width:340px;height:340px;left:-140px;bottom:-160px;background:radial-gradient(circle,#a7f3d0 0%,rgba(167,243,208,0) 70%);opacity:.8}
+.cf-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px;padding-bottom:22px;border-bottom:2px dashed rgba(31,81,53,.15)}
+.cf-av{width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:22px;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--orange)}
+.cf-head b{display:block;font-family:'Outfit',sans-serif;font-size:19px}
+.cf-head div span{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted);font-weight:600}
+.cf-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:cfpulse 2s infinite}
+@keyframes cfpulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.cform .cf-k{margin:0 0 0 auto;background:#fff;color:var(--orange-d);padding:8px 14px;border-radius:999px;font-size:12.5px}
+.cf-s{display:flex;gap:16px;align-items:flex-start;margin:0 0 14px;padding:10px 14px 10px 10px;border-radius:22px;transition:background .3s}
+.cf-s:focus-within{background:rgba(255,255,255,.7)}
+.cf-n{flex:none;width:36px;height:36px;margin-top:6px;border-radius:50%;background:#fff;color:var(--orange-d);border:2px solid var(--orange);display:grid;place-items:center;font-family:'Outfit',sans-serif;font-size:16px;font-weight:800;transition:all .3s}
+.cf-s.ok .cf-n{background:var(--green);border-color:var(--green);color:transparent;position:relative}
+.cf-s.ok .cf-n::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:17px;animation:pop .35s ease}
+.cf-t{flex:1;min-width:0}
+.cform input:not(.cf-hp){border-bottom:3px solid var(--orange);background:rgba(255,255,255,.65);border-radius:10px 10px 0 0;padding:0 10px}
+.cform input:not(.cf-hp):focus{background:#fff;box-shadow:0 6px 18px rgba(255,140,66,.18)}
+.cform input.done{border-bottom-color:var(--green);background:#e6f8ef}
+.cf-chips{gap:10px}
+.cf-chips button{display:inline-flex;align-items:center;gap:8px;border:2px solid transparent;background:#fff;box-shadow:0 4px 12px rgba(15,42,28,.07)}
+.cf-chips button .e{font-size:18px;line-height:1}
+.cf-chips button:hover{border-color:var(--orange);transform:translateY(-2px) rotate(-1deg);box-shadow:0 8px 18px rgba(255,140,66,.2)}
+.cf-chips button[aria-checked="true"]{background:var(--green);color:#fff;border-color:var(--green);box-shadow:3px 3px 0 var(--orange);transform:translateY(-2px)}
+.cf-chips.done button[aria-checked="false"]{opacity:.6}
+.cf-more{margin:8px 0 0 52px}
+.cf-more textarea{border:2px solid #fff;background:rgba(255,255,255,.8);box-shadow:0 4px 12px rgba(15,42,28,.05)}
+.cf-go{margin:28px 0 0 52px;gap:22px}
+.cf-go .btn{font-size:19px;padding:20px 34px}
+.cf-plane{display:inline-block;transition:transform .3s}
+.cf-go .btn:hover .cf-plane{transform:translate(4px,-3px) rotate(-10deg)}
+.cf-meter{flex:1;min-width:200px;max-width:320px;display:flex;flex-direction:column;gap:8px}
+.cf-bar{max-width:none;height:12px;border-radius:6px;background:#fff;box-shadow:inset 0 1px 3px rgba(15,42,28,.12)}
+.cf-bar i{background:linear-gradient(90deg,var(--orange),#FFB37A)}
+.cform.ready .cf-bar i{background:linear-gradient(90deg,var(--green),#34d399)}
+.cf-pct{font-size:14px;color:var(--muted)}
+.cform.ready .cf-pct{color:var(--green)}
+.cf-ok{align-items:flex-start;padding:10px 0 4px}
+.cf-burst{font-size:44px;animation:pop .5s ease}
+.cf-ok b{font-size:34px}
+@media (max-width:560px){
+.cform{padding:24px 16px 28px}
+.cf-head{margin-bottom:16px;padding-bottom:16px}
+.cform .cf-k{margin:4px 0 0;width:100%;text-align:center}
+.cf-s{gap:10px;padding:8px 6px;margin-bottom:8px}
+.cf-n{width:30px;height:30px;font-size:14px;margin-top:4px}
+.cf-more,.cf-go{margin-left:0}
+.cf-chips button{font-size:14.5px;padding:9px 12px;gap:6px}
+.cf-chips button .e{font-size:16px}
+.cf-meter{max-width:none;min-width:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.cf-dot{animation:none}}
+.cf-bar{display:block}
+.cf-meter .cf-bar{flex:none;height:12px}

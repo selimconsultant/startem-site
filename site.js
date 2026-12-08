@@ -165,6 +165,8 @@
     m.querySelector('.mnext').addEventListener('click', function(){ stop(); go(cur + 1); });
     m.querySelector('.mprev').addEventListener('click', function(){ stop(); go(cur - 1); });
     go(0);
+    // On phones every step starts closed: the visitor opens the one they want
+    if(phone.matches){ bs.forEach(function(b){ b.setAttribute('aria-selected', 'false'); b.classList.remove('done'); }); ps.forEach(function(p){ p.classList.remove('on'); }); }
     if(!reduce && !phone.matches && 'IntersectionObserver' in window){
       new IntersectionObserver(function(en, o){
         if(en[0].isIntersecting){ o.disconnect(); if(bar) bar.classList.add('auto'); go(cur); timer = setInterval(function(){ go(cur + 1); }, 4500); }
@@ -202,7 +204,7 @@
       g.querySelectorAll('button').forEach(function(b){
         b.addEventListener('click', function(){
           g.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
-          pick[g.dataset.name] = b.textContent; g.classList.add('done'); prog();
+          pick[g.dataset.name] = b.dataset.v || b.textContent; g.classList.add('done'); prog();
         });
       });
     });
@@ -210,7 +212,9 @@
     function okMail(){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')); }
     function prog(){
       var n = (val('nom') ? 1 : 0) + (pick.structure ? 1 : 0) + (pick.besoin ? 1 : 0) + (pick.quand ? 1 : 0) + (okMail() ? 1 : 0);
-      var p = Math.round(n / 5 * 100); bar.style.width = p + '%'; pct.textContent = p === 100 ? 'Prêt !' : p + ' %';
+      var p = Math.round(n / 5 * 100); bar.style.width = p + '%'; pct.textContent = p === 100 ? 'Prêt à partir !' : 'Votre message est prêt à ' + p + ' %';
+      var st = {nom: !!val('nom'), structure: !!pick.structure, besoin: !!pick.besoin, quand: !!pick.quand, email: okMail()};
+      f.querySelectorAll('.cf-s[data-step]').forEach(function(x){ x.classList.toggle('ok', !!st[x.dataset.step]); });
       f.classList.toggle('ready', p === 100);
     }
     ['nom', 'email'].forEach(function(n){ f.elements[n].addEventListener('input', function(){ this.classList.toggle('done', n === 'email' ? okMail() : !!val(n)); prog(); }); });
