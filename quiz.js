@@ -83,8 +83,10 @@
   var count = root.querySelector('.qz-count');
   var answers = [];
 
+  var orders = [];
+  function shuffle(n){ var o = []; for(var i = 0; i < n; i++) o.push(i); for(var j = n - 1; j > 0; j--){ var r = Math.floor(Math.random() * (j + 1)); var t = o[j]; o[j] = o[r]; o[r] = t; } return o; }
   function start(){
-    answers = [];
+    answers = []; orders = [];
     root.classList.add('playing');
     root.classList.remove('done');
     show(0);
@@ -98,10 +100,12 @@
     var h = el('h2', null, Q[i][0]); h.tabIndex = -1;
     box.appendChild(h);
     var opts = el('div', 'qz-opts');
-    Q[i][1].forEach(function(o, k){
+    if(!orders[i]) orders[i] = shuffle(Q[i][1].length);
+    orders[i].forEach(function(k, pos){ var o = Q[i][1][k];
       var b = el('button', 'qz-opt');
       b.type = 'button';
-      b.appendChild(el('span', 'qz-k', 'ABCD'.charAt(k)));
+      b.appendChild(el('span', 'qz-k', 'ABCD'.charAt(pos)));
+      if(answers[i] === k) b.classList.add('was');
       b.appendChild(el('span', null, o[0]));
       b.addEventListener('click', function(){
         answers[i] = k;

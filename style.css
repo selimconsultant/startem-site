@@ -559,3 +559,4 @@ h1,h2,h3{line-height:1.12}
 @media (max-width:900px){.qz-sharecols{grid-template-columns:1fr}.qz-cardimg{max-width:320px}}
 @media (max-width:560px){.qz-sharebox{padding:22px 18px}}
 .qz-tip{font-weight:700;color:var(--ink);font-size:15px}
+.qz-opt.was{border-color:var(--green)}
