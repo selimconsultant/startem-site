@@ -151,7 +151,10 @@
     function stop(){ if(timer){ clearInterval(timer); timer = null; } if(bar) bar.classList.remove('auto'); }
     bs.forEach(function(b, k){
       b.addEventListener('click', function(){
-        stop(); go(k);
+        stop();
+        // On phones, tapping the open step closes it
+        if(phone.matches && k === cur && b.getAttribute('aria-selected') === 'true'){ b.setAttribute('aria-selected', 'false'); ps[cur].classList.remove('on'); return; }
+        go(k);
         if(phone.matches){ var r = b.getBoundingClientRect(); if(r.top < 70 || r.top > window.innerHeight * .5){ window.scrollTo({top: window.scrollY + r.top - 90, behavior: reduce ? 'auto' : 'smooth'}); } }
       });
       b.addEventListener('keydown', function(e){
@@ -183,4 +186,50 @@
       });
     });
   }
+
+  // Legal pages: expand / collapse all
+  document.querySelectorAll('[data-accall]').forEach(function(b){
+    var ds = document.querySelectorAll('details.acc');
+    function sync(){ var all = [].every.call(ds, function(d){ return d.open; }); b.textContent = all ? 'Tout replier' : 'Tout déplier'; }
+    b.addEventListener('click', function(){ var all = [].every.call(ds, function(d){ return d.open; }); ds.forEach(function(d){ d.open = !all; }); sync(); });
+    ds.forEach(function(d){ d.addEventListener('toggle', sync); }); sync();
+  });
+
+  // Playful contact form (fill-in-the-sentence)
+  document.querySelectorAll('[data-cform]').forEach(function(f){
+    var pick = {}, groups = f.querySelectorAll('.cf-chips'), bar = f.querySelector('.cf-bar i'), pct = f.querySelector('.cf-pct'), err = f.querySelector('.cf-err');
+    groups.forEach(function(g){
+      g.querySelectorAll('button').forEach(function(b){
+        b.addEventListener('click', function(){
+          g.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+          pick[g.dataset.name] = b.textContent; g.classList.add('done'); prog();
+        });
+      });
+    });
+    function val(n){ return (f.elements[n].value || '').trim(); }
+    function okMail(){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')); }
+    function prog(){
+      var n = (val('nom') ? 1 : 0) + (pick.structure ? 1 : 0) + (pick.besoin ? 1 : 0) + (pick.quand ? 1 : 0) + (okMail() ? 1 : 0);
+      var p = Math.round(n / 5 * 100); bar.style.width = p + '%'; pct.textContent = p === 100 ? 'Prêt !' : p + ' %';
+      f.classList.toggle('ready', p === 100);
+    }
+    ['nom', 'email'].forEach(function(n){ f.elements[n].addEventListener('input', function(){ this.classList.toggle('done', n === 'email' ? okMail() : !!val(n)); prog(); }); });
+    f.addEventListener('submit', function(e){
+      e.preventDefault(); err.hidden = true;
+      if(f.elements.botcheck.checked) return;
+      var miss = [];
+      if(!val('nom')) miss.push('votre prénom');
+      if(!pick.structure || !pick.besoin || !pick.quand) miss.push('les choix de la phrase');
+      if(!okMail()) miss.push('un e-mail valide');
+      if(miss.length){ err.textContent = 'Il manque ' + miss.join(', ') + '.'; err.hidden = false; return; }
+      var txt = 'Bonjour Sélim, je m’appelle ' + val('nom') + '. Je dirige ' + pick.structure + ' et j’aimerais ' + pick.besoin + ', pour ' + pick.quand + '. Vous pouvez me répondre à ' + val('email') + '.' + (val('message') ? '\n\n' + val('message') : '');
+      var key = f.dataset.key, btn = f.querySelector('[type=submit]');
+      function done(){ f.querySelectorAll('.cf-s,.cf-more,.cf-go,.cf-k').forEach(function(x){ x.hidden = true; }); f.querySelector('.cf-ok').hidden = false; f.classList.add('sent'); }
+      if(!key){ f.querySelector('.cf-ok').innerHTML = '<b>Votre messagerie s’ouvre avec le message prêt.</b><span>Il ne reste qu’à cliquer sur Envoyer. Je vous réponds sous 24 heures.</span>'; location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent('Prise de contact – ' + val('nom')) + '&body=' + encodeURIComponent(txt); done(); return; }
+      btn.disabled = true;
+      fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify({access_key:key, subject:'Nouveau contact via le site – ' + val('nom'), from_name:'Site Startem', name:val('nom'), email:val('email'), structure:pick.structure, besoin:pick.besoin, echeance:pick.quand, message:txt})})
+        .then(function(r){ return r.json(); }).then(function(j){ if(j.success){ done(); } else { throw 0; } })
+        .catch(function(){ btn.disabled = false; err.innerHTML = 'Oups, l’envoi n’a pas fonctionné. Écrivez-moi directement : <a href="mailto:' + f.dataset.mail + '">' + f.dataset.mail + '</a>'; err.hidden = false; });
+    });
+  });
 })();
