@@ -544,3 +544,4 @@ h1,h2,h3{line-height:1.12}
 .nav .pill-test[aria-current]{text-decoration:none;box-shadow:0 0 0 3px var(--orange-l)}
 @media (min-width:901px) and (max-width:1240px){.nav .pill-test{padding:10px 18px}}
 @media (max-width:900px){.header .nav .pill-test{text-align:center;padding:14px 22px;margin-top:4px}}
+.nav .pill-test,.nav .pill-test:hover{color:#fff;font-weight:700}
