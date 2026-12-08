@@ -229,6 +229,7 @@
     });
     var x = Math.max(-1, Math.min(1, sx / mx * 1.6)), y = Math.max(-1, Math.min(1, sy / my * 1.6));
     var k = profile(x, y), p = P[k];
+    try{ if(history.pushState) history.pushState({qz: k}, '', '/test/resultat/' + k); }catch(e){}
     var strength = Math.hypot(x, y);
     bar.style.width = '100%';
     count.textContent = 'Votre résultat';
