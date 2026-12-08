@@ -719,3 +719,8 @@ button.btn,.cf-go .btn,.qz-start{font-family:inherit}
 @media (prefers-reduced-motion:reduce){.cf-dot{animation:none}}
 .cf-bar{display:block}
 .cf-meter .cf-bar{flex:none;height:12px}
+/* ---- À propos : photo de Sélim */
+.idph{position:relative;margin-bottom:auto}
+.idphoto{display:block;width:210px;height:210px;object-fit:cover;border-radius:32px;border:5px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.idbadge{position:absolute;right:-22px;bottom:-18px;height:62px;width:auto;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+@media (max-width:560px){.idphoto{width:170px;height:170px;border-radius:26px}.idbadge{height:52px;right:-18px}}
