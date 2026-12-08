@@ -20,7 +20,7 @@
   var P = {
     rebelle: {t: 'Elle bouscule les habitudes de son secteur.', m: 'faire du bruit sans toujours fidéliser', n: 'Le Rebelle', s: 'Vous bousculez les habitudes de votre secteur.',
       p: 'Votre entreprise ne fait rien comme les autres, et c’est voulu. On vous remarque, on parle de vous, et vos clients aiment l’idée de sortir du lot avec vous.',
-      f: ['Vous êtes mémorable', 'Vous attirez les clients lassés du « comme d’habitude »'],
+      f: ['Une marque mémorable', 'Elle attire les clients lassés du « comme d’habitude »'],
       a: 'Faire du bruit sans fidéliser. On vous découvre avec plaisir, mais on ne sait pas toujours pourquoi revenir.',
       c: ['Écrivez noir sur blanc ce contre quoi vous vous battez : c’est votre meilleur message.', 'Ajoutez une preuve rassurante à chaque prise de parole audacieuse (un avis, un chiffre, une garantie).'],
       l: 'Transformer votre audace en fidélité'},
@@ -50,7 +50,7 @@
       l: 'Rester rassurant tout en devenant mémorable'},
     expert: {t: 'Elle sait, et elle explique.', m: 'parler technique à des clients qui veulent surtout être rassurés', n: 'L’Expert', s: 'Vous savez, et vous expliquez.',
       p: 'Votre force, c’est la maîtrise. On vient vous voir pour votre savoir, vos conseils et votre précision.',
-      f: ['Une crédibilité forte', 'Des clients qui vous écoutent'],
+      f: ['Une crédibilité forte', 'Des clients qui l’écoutent'],
       a: 'Parler technique à des clients qui veulent simplement être rassurés. Ce qui est évident pour vous ne l’est pas pour eux.',
       c: ['Relisez votre site comme un client débutant et chassez le jargon.', 'Partagez un conseil utile par semaine : votre expertise devient visible.'],
       l: 'Rendre votre expertise simple et désirable'},
@@ -180,11 +180,11 @@
       var rx0 = M + lw2 + 22;
       c.fillStyle = '#f2f5f1'; rr(c, rx0, y0, rw, hh, 32); c.fill();
       c.fillStyle = '#4b5f53'; c.font = '700 24px ' + F; c.fillText('MA PLACE', rx0 + 30, y0 + 56);
-      var cx = rx0 + rw / 2, top0 = y0 + 92, bot0 = y0 + hh - 48, cy = (top0 + bot0) / 2, Rx = rw / 2 - 70, Ry = (bot0 - top0) / 2 - 22;
-      c.strokeStyle = '#cfd8d2'; c.lineWidth = 3; c.beginPath(); c.moveTo(rx0 + 30, cy); c.lineTo(rx0 + rw - 30, cy); c.moveTo(cx, top0); c.lineTo(cx, bot0); c.stroke();
+      var cx = rx0 + rw / 2, top0 = y0 + 92, bot0 = y0 + hh - 48, cy = (top0 + bot0) / 2, ax0 = rx0 + 96, ax1 = rx0 + rw - 104, Rx = (ax1 - ax0) / 2 - 16, Ry = (bot0 - top0) / 2 - 22;
+      c.strokeStyle = '#cfd8d2'; c.lineWidth = 3; c.beginPath(); c.moveTo(ax0, cy); c.lineTo(ax1, cy); c.moveTo(cx, top0); c.lineTo(cx, bot0); c.stroke();
       c.fillStyle = '#4b5f53'; c.font = '700 18px ' + F; c.textAlign = 'center';
       c.fillText('Audace', cx, top0 - 10); c.fillText('Tradition', cx, bot0 + 26);
-      c.textAlign = 'left'; c.fillText('Raison', rx0 + 30, cy - 12); c.textAlign = 'right'; c.fillText('Émotion', rx0 + rw - 30, cy - 12); c.textAlign = 'left';
+      c.textAlign = 'left'; c.fillText('Raison', rx0 + 26, cy + 6); c.textAlign = 'right'; c.fillText('Émotion', rx0 + rw - 26, cy + 6); c.textAlign = 'left';
       var dx = cx + px * Rx, dy = cy - py * Ry;
       c.fillStyle = 'rgba(255,140,66,.3)'; c.beginPath(); c.arc(dx, dy, 26, 0, 7); c.fill();
       c.fillStyle = '#1f5135'; c.strokeStyle = '#fff'; c.lineWidth = 5; c.beginPath(); c.arc(dx, dy, 14, 0, 7); c.fill(); c.stroke();
