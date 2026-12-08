@@ -5,8 +5,34 @@
 
   // Header: shadow once the page is scrolled
   var header = document.querySelector('.header');
-  function onScroll(){ if(header) header.classList.toggle('scrolled', window.scrollY > 10); }
+  // On small screens: hide the header when scrolling down, show it again when scrolling up
+  var small = window.matchMedia('(max-width: 900px)');
+  var lastY = window.scrollY, ticking = false;
+  function onScroll(){
+    if(!header) return;
+    var y = Math.max(0, window.scrollY);
+    header.classList.toggle('scrolled', y > 10);
+    var hide = small.matches && y > 120 && y > lastY + 4;
+    var show = !small.matches || y < 120 || y < lastY - 4;
+    if(hide){ closeMenu(); header.classList.add('hdr-hide'); document.body.classList.add('hdr-hidden'); }
+    else if(show){ header.classList.remove('hdr-hide'); document.body.classList.remove('hdr-hidden'); }
+    if(Math.abs(y - lastY) > 4) lastY = y;
+  }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Mobile menu
+  var mbtn = document.querySelector('.menu-btn');
+  function closeMenu(){ if(!header) return; header.classList.remove('open'); if(mbtn){ mbtn.setAttribute('aria-expanded','false'); mbtn.setAttribute('aria-label','Ouvrir le menu'); } }
+  if(mbtn){
+    mbtn.addEventListener('click', function(){
+      var open = !header.classList.contains('open');
+      header.classList.toggle('open', open);
+      mbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mbtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+    header.querySelectorAll('.nav a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  }
 
   // Need finder on the home page
   document.querySelectorAll('[data-finder]').forEach(function(f){
