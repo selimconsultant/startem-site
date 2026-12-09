@@ -265,11 +265,14 @@
   }
   document.querySelectorAll('.asheet').forEach(attachDrag);
   // points sous les carrousels
-  document.querySelectorAll('.p-home .rows').forEach(function(r){
+  var nudge = ('IntersectionObserver' in window) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? new IntersectionObserver(function(en){ en.forEach(function(e){ if(!e.isIntersecting) return; nudge.unobserve(e.target); var r = e.target; if(r.scrollLeft > 5) return; setTimeout(function(){ r.style.scrollSnapType = 'none'; r.scrollBy({left: 70, behavior: 'smooth'}); setTimeout(function(){ r.scrollTo({left: 0, behavior: 'smooth'}); setTimeout(function(){ r.style.scrollSnapType = ''; }, 600); }, 550); }, 400); }); }, {threshold: .6}) : null;
+  document.querySelectorAll('.p-home .rows, .p-home .cards, .tq, .p-about .ab-three').forEach(function(r){
+    if(!window.matchMedia('(max-width: 900px)').matches || r.closest('.p-insp')) return;
+    if(nudge) nudge.observe(r);
     var n = r.children.length, dots = document.createElement('div'); dots.className = 'rdots'; dots.setAttribute('aria-hidden','true');
     for(var i = 0; i < n; i++){ var d = document.createElement('i'); if(!i) d.className = 'on'; dots.appendChild(d); }
     r.after(dots);
-    r.addEventListener('scroll', function(){ var w = r.children[0].offsetWidth + 12, k = Math.round(r.scrollLeft / w); dots.querySelectorAll('i').forEach(function(d, j){ d.classList.toggle('on', j === k); }); }, {passive:true});
+    r.addEventListener('scroll', function(){ var w = r.children[0].offsetWidth + 12, k = Math.min(n - 1, Math.round(r.scrollLeft / w)); if(r.scrollLeft + r.clientWidth >= r.scrollWidth - 4) k = n - 1; dots.querySelectorAll('i').forEach(function(d, j){ d.classList.toggle('on', j === k); }); }, {passive:true});
   });
   // Services en mode application : un pilier à la fois, fiches qui montent du bas
   (function(){
@@ -278,23 +281,39 @@
     if(!svcs.length) return;
     document.body.classList.add('svc-app');
     var nav = document.querySelector('.svcnav'), cur = 0;
+    // grille des 4 piliers, tous visibles
+    var SHORT = ['Diagnostic', 'Plan de com', 'Accompagnement', 'Intervention ciblée'];
+    var grid = document.createElement('div'); grid.className = 'pgrid'; grid.setAttribute('role','tablist'); grid.setAttribute('aria-label','Les 4 piliers');
+    svcs.forEach(function(sv, k){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pg'; b.setAttribute('role','tab');
+      b.innerHTML = '<span class="pn">0' + (k + 1) + '</span><span class="pl">' + (SHORT[k] || sv.querySelector('h2').textContent) + '</span><span class="pc" aria-hidden="true">✓</span>';
+      b.addEventListener('click', function(){ show(k, k > cur ? 1 : -1, true); });
+      grid.appendChild(b);
+    });
+    var hint = document.createElement('p'); hint.className = 'pg-hint'; hint.textContent = 'Choisissez un pilier :';
+    var gw = document.createElement('div'); gw.className = 'wrap pgw'; gw.appendChild(hint); gw.appendChild(grid); if(nav) nav.before(gw);
+    var gbs = grid.querySelectorAll('.pg');
+    // rubriques en tuiles, toutes visibles
+    var ICO = ['👥', '📦', '💡', '🎯'];
+    document.querySelectorAll('.svc .tablist button').forEach(function(b, i){ var k = [].indexOf.call(b.parentElement.children, b); b.insertAdjacentHTML('afterbegin', '<span class="ti" aria-hidden="true">' + (ICO[k] || '•') + '</span>'); b.addEventListener('click', buzz); });
+    document.querySelectorAll('.svc .xb').forEach(function(b){ b.insertAdjacentHTML('beforeend', '<span class="xgo" aria-hidden="true">Voir</span>'); });
     svcs.forEach(function(sv, i){
       var nx = svcs[(i + 1) % svcs.length], h = nx.querySelector('h2').textContent, n = nx.querySelector('.svc-head .n').textContent;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'svc-next';
-      b.innerHTML = '<small>' + (i + 1 < svcs.length ? 'Pilier suivant' : 'Revenir au début') + '</small><b><span>' + n + '</span>' + h + '</b><i aria-hidden="true">→</i>';
+      b.innerHTML = '<small>' + (i + 1 < svcs.length ? 'Pilier suivant' : 'Revenir au premier pilier') + '</small><b><span>' + n + '</span>' + h + '</b><i aria-hidden="true">→</i>';
       b.addEventListener('click', function(){ show(i + 1, 1); });
       sv.appendChild(b);
     });
-    function show(i, dir){
+    function show(i, dir, fromGrid){
       i = (i + svcs.length) % svcs.length; if(i === cur && dir) {} 
       svcs.forEach(function(sv, k){ sv.classList.toggle('on', k === i); sv.classList.remove('in-l','in-r'); });
       if(dir){ void svcs[i].offsetWidth; svcs[i].classList.add(dir > 0 ? 'in-r' : 'in-l'); }
-      links.forEach(function(a, k){ a.classList.toggle('on', k === i); if(k === i && a.scrollIntoView) a.parentElement.scrollTo({left: a.offsetLeft - 18, behavior: 'smooth'}); });
-      if(dir && nav){ var top = nav.getBoundingClientRect().top + window.scrollY - 0; if(window.scrollY > top) window.scrollTo({top: top, behavior: 'smooth'}); }
+      gbs.forEach(function(g, k){ g.classList.toggle('on', k === i); g.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      if(dir && !fromGrid){ var top = grid.getBoundingClientRect().top + window.scrollY - 80; if(window.scrollY > top) window.scrollTo({top: top, behavior: 'smooth'}); }
       cur = i; buzz();
-      history.replaceState(null, '', '#' + svcs[i].id);
+      if(dir) history.replaceState(null, '', '#' + svcs[i].id);
     }
-    links.forEach(function(a, k){ a.removeAttribute('data-spy'); a.addEventListener('click', function(e){ e.preventDefault(); show(k, k > cur ? 1 : -1); }); });
+    
     var start = Math.max(0, svcs.findIndex(function(sv){ return '#' + sv.id === location.hash; }));
     show(start, 0);
     // glisser pour changer de pilier
@@ -324,7 +343,7 @@
     if(!window.matchMedia('(max-width: 900px)').matches) return;
     var cards = document.querySelector('.p-insp [data-cards]');
     function feat(){ if(!cards) return; var f = null; cards.querySelectorAll('.acard').forEach(function(c){ c.classList.remove('feat'); if(!f && c.offsetParent !== null) f = c; }); if(f) f.classList.add('feat'); }
-    if(cards){ feat(); document.querySelectorAll('.filters button').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(feat, 30); buzz(); }); }); }
+    if(cards){ feat(); document.querySelectorAll('.filters button').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(function(){ feat(); cards.classList.remove('swap'); void cards.offsetWidth; cards.classList.add('swap'); var t = cards.getBoundingClientRect().top + window.scrollY - 130; if(window.scrollY > t) window.scrollTo({top: t, behavior: 'smooth'}); }, 0); buzz(); }); }); }
     var art = document.querySelector('main.article');
     if(art){ var bar = document.createElement('div'); bar.className = 'rprog'; bar.setAttribute('aria-hidden','true'); document.body.appendChild(bar);
       var upd = function(){ var r = art.getBoundingClientRect(), t = art.offsetHeight - window.innerHeight; bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, -r.top / (t > 0 ? t : 1))) + ')'; };
