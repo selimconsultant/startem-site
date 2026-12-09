@@ -274,7 +274,7 @@
     cta.appendChild(el('p', null, 'Un échange gratuit et sans engagement pour regarder votre communication avec les yeux de votre profil.'));
     var acts = el('div', 'actions');
     var go = el('a', 'btn', 'Réserver mes 20 minutes avec Sélim');
-    go.href = root.getAttribute('data-mail') + encodeURIComponent('Mon profil : ' + p.n + ' – 20 minutes pour en parler');
+    go.href = 'https://cal.com/startemconsulting/20min?notes=' + encodeURIComponent('Mon profil au test : ' + p.n); go.target = '_blank'; go.rel = 'noopener';
     acts.appendChild(go);
     cta.appendChild(acts);
     r.appendChild(cta);

@@ -728,3 +728,14 @@ button.btn,.cf-go .btn,.qz-start{font-family:inherit}
 .tq-me{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--orange)}
 .h2-wink{display:inline-block;font-family:'Outfit',sans-serif;font-size:16px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--muted);font-style:italic;vertical-align:middle;margin-left:6px}
 @media (max-width:560px){.h2-wink{display:block;margin:10px 0 0;font-size:15px}}
+/* ---- Contact : bandeau de réservation */
+.cal-band{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:40px;max-width:980px;background:var(--green);color:#fff;border-radius:30px;padding:26px 30px}
+.cal-ic{flex:none;width:58px;height:58px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:28px}
+.cal-band div{flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px}
+.cal-band b{font-family:'Outfit',sans-serif;font-size:22px}
+.cal-band div span{color:#d8eadf;font-size:16px}
+.cal-band .btn{background:#fff;color:var(--ink)}
+.cal-band .btn:hover{box-shadow:4px 4px 0 var(--orange)}
+.cform{margin-top:14px}
+@media (max-width:560px){.cal-band{padding:22px 20px}.cal-band .btn{width:100%;justify-content:center}}
+img.cf-av{object-fit:cover}
