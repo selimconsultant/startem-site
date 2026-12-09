@@ -16,7 +16,7 @@ export async function onRequestPost({ request, env }) {
   if (d.consent !== true) return json({ ok: false, error: 'consent' }, 400);
   if (!env.BREVO_API_KEY) return json({ ok: false, error: 'config' }, 503);
   const x = Math.max(-1, Math.min(1, +d.x || 0)), y = Math.max(-1, Math.min(1, +d.y || 0));
-  const m = render(d.k, prenom, x, y);
+  const m = render(d.k, prenom, x, y, new URL(request.url).origin);
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
