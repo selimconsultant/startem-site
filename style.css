@@ -746,7 +746,7 @@ img.cf-av{object-fit:cover}
 .foot-cal:hover{background:rgba(167,243,208,.12);border-color:#a7f3d0}
 .top-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .top-act .foot-cal{margin:0;padding:16px 26px;font-size:15px}
-.qz-mail{margin-top:18px;background:#fff;border:2px solid var(--mint);border-radius:30px;padding:30px 34px}
+.qz-mail{margin-top:18px;background:#fff;border:2px solid #cdeedd;border-radius:30px;padding:30px 34px}
 .qz-mail-h{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
 .qz-mail-ic{flex:none;width:52px;height:52px;border-radius:16px;background:#FFEEDF;display:flex;align-items:center;justify-content:center;font-size:26px}
 .qz-mail-t{font-size:clamp(21px,2.2vw,27px);font-weight:800;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
