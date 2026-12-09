@@ -82,6 +82,13 @@
   var bar = root.querySelector('.qz-bar i');
   var count = root.querySelector('.qz-count');
   var answers = [];
+  // Sur téléphone : le test passe en plein écran, comme une appli
+  var phoneQ = window.matchMedia('(max-width: 900px)');
+  var qx = document.createElement('button'); qx.type = 'button'; qx.className = 'qz-x'; qx.setAttribute('aria-label', 'Quitter le test'); qx.textContent = '✕';
+  qx.addEventListener('click', function(){ if(confirmQuit()) location.href = location.pathname.indexOf('/test/resultat') === 0 ? '/test' : location.pathname; });
+  function confirmQuit(){ return true; }
+  root.querySelector('.qz-top').prepend(qx);
+  function full(on){ document.body.classList.toggle('qz-full', on && phoneQ.matches); if(on && phoneQ.matches) window.scrollTo(0, 0); }
 
   var orders = [];
   function shuffle(n){ var o = []; for(var i = 0; i < n; i++) o.push(i); for(var j = n - 1; j > 0; j--){ var r = Math.floor(Math.random() * (j + 1)); var t = o[j]; o[j] = o[r]; o[r] = t; } return o; }
@@ -89,6 +96,7 @@
     answers = []; orders = [];
     root.classList.add('playing');
     root.classList.remove('done');
+    full(true);
     show(0);
   }
 
@@ -123,8 +131,10 @@
     }
     stage.appendChild(box);
     h.focus({preventScroll: true});
+    if(document.body.classList.contains('qz-full')){ root.scrollTop = 0; } else {
     var t = root.getBoundingClientRect().top;
-    if(t < 0 || t > innerHeight * 0.5) root.scrollIntoView({behavior: 'smooth', block: 'start'});
+    if(t < 0 || t > innerHeight * 0.5) root.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    if(navigator.vibrate && phoneQ.matches) try{ navigator.vibrate(8); }catch(e){}
   }
 
   function profile(x, y){
@@ -234,6 +244,7 @@
     bar.style.width = '100%';
     count.textContent = 'Votre résultat';
     root.classList.add('done');
+    full(false);
     stage.innerHTML = '';
 
     var r = el('div', 'qz-res');
