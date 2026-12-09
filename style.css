@@ -739,3 +739,10 @@ button.btn,.cf-go .btn,.qz-start{font-family:inherit}
 .cform{margin-top:14px}
 @media (max-width:560px){.cal-band{padding:22px 20px}.cal-band .btn{width:100%;justify-content:center}}
 img.cf-av{object-fit:cover}
+.cta .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta .btn.btn-cal{background:transparent;color:#fff;border:2px solid rgba(167,243,208,.6);font-size:.92em;padding-left:22px;padding-right:22px}
+.cta .btn.btn-cal:hover{background:rgba(167,243,208,.12);border-color:var(--lime);box-shadow:none}
+.foot-cal{display:inline-flex;align-items:center;gap:8px;margin:2px 0 12px;padding:9px 16px;border:2px solid rgba(167,243,208,.6);border-radius:999px;color:#fff!important;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s,border-color .2s}
+.foot-cal:hover{background:rgba(167,243,208,.12);border-color:#a7f3d0}
+.top-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top-act .foot-cal{margin:0;padding:16px 26px;font-size:15px}
