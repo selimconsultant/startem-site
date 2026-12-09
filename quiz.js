@@ -279,6 +279,41 @@
     cta.appendChild(acts);
     r.appendChild(cta);
 
+    // Profil complet par e-mail
+    var pm = el('form', 'qz-mail'); pm.noValidate = true;
+    pm.innerHTML = '<div class="qz-mail-h"><span class="qz-mail-ic" aria-hidden="true">✉️</span><div><p class="qz-mail-t"></p><p class="qz-mail-s"></p></div></div>'
+      + '<div class="qz-mail-f"><label><span>Prénom</span><input name="prenom" autocomplete="given-name" maxlength="40"></label>'
+      + '<label><span>E-mail</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>'
+      + '<input name="site" class="qz-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+      + '<button class="btn" type="submit">Recevoir mon profil</button></div>'
+      + '<label class="qz-mail-c"><input type="checkbox" name="ok"><span></span></label><p class="qz-mail-msg" role="status"></p>';
+    pm.querySelector('.qz-mail-t').textContent = nb('Recevez votre profil complet par e-mail');
+    pm.querySelector('.qz-mail-s').textContent = nb('Portrait détaillé, forces, angle mort, 5 actions concrètes et un exemple à suivre. Gratuit, en un seul envoi.');
+    pm.querySelector('.qz-mail-c span').innerHTML = 'J’accepte que Startem Consulting utilise mon prénom et mon e-mail pour m’envoyer ce profil, et me recontacter au sujet de ma communication. <a href="/privacy">Confidentialité</a>';
+    pm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var msg = pm.querySelector('.qz-mail-msg'), btn = pm.querySelector('button');
+      var em = pm.email.value.trim(), pr = pm.prenom.value.trim();
+      msg.className = 'qz-mail-msg err';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ msg.textContent = 'Vérifiez votre adresse e-mail.'; pm.email.focus(); return; }
+      if(!pm.ok.checked){ msg.textContent = 'Cochez la case pour que je puisse vous l’envoyer.'; return; }
+      btn.disabled = true; btn.textContent = 'Envoi…'; msg.textContent = '';
+      fetch('/api/profil', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({prenom: pr, email: em, k: k, x: x, y: y, consent: true, site: pm.site.value})})
+        .then(function(res){ return res.json().catch(function(){ return {ok: false}; }); })
+        .then(function(d){
+          if(!d.ok) throw d;
+          pm.classList.add('sent');
+          msg.className = 'qz-mail-msg ok';
+          msg.textContent = nb('C’est parti ! Votre profil arrive dans votre boîte mail d’ici une minute. Pensez à vérifier les indésirables.');
+          try{ fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'content-type': 'application/json', accept: 'application/json'}, body: JSON.stringify({access_key: 'f8072f93-924f-4828-a6fc-4bc4bf0a5aa2', subject: 'Profil envoyé : ' + (pr || em) + ' – ' + p.n, from_name: 'Site Startem Consulting', replyto: em, 'Prénom': pr, 'E-mail': em, 'Profil': p.n, 'Origine': 'Test de personnalité de marque'})}); }catch(e){}
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = 'Recevoir mon profil';
+          msg.textContent = 'L’envoi n’a pas fonctionné. Réessayez dans un instant.';
+        });
+    });
+    r.appendChild(pm);
+
     var url = location.origin + '/test/' + k;
     var post = 'J’ai fait le test « Si votre entreprise était une personne… » de Startem Consulting.\n\n'
       + 'Verdict : mon entreprise est ' + p.n + '. ' + p.t + '\n\n'
