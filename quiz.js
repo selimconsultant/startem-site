@@ -1,4 +1,4 @@
-/* Quiz « Si votre entreprise était une personne… » – Startem Consulting */
+/* Quiz « Quel caractère a votre entreprise ? » – Startem Consulting */
 (function(){
   var root = document.querySelector('[data-quiz]');
   if(!root) return;
@@ -326,7 +326,7 @@
     r.appendChild(pm);
 
     var url = location.origin + '/test/' + k;
-    var post = 'J’ai fait le test « Si votre entreprise était une personne… » de Startem Consulting.\n\n'
+    var post = 'J’ai fait le test « Quel caractère a votre entreprise ? » de Startem Consulting.\n\n'
       + 'Verdict : mon entreprise est ' + p.n + '. ' + p.t + '\n\n'
       + 'Mon angle mort ? ' + p.m.charAt(0).toUpperCase() + p.m.slice(1) + '. Ça pique, mais c’est assez juste.\n\n'
       + '10 questions, 2 minutes. Et la vôtre, elle serait qui ?\n'

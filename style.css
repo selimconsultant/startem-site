@@ -1071,7 +1071,7 @@ img.cf-av{object-fit:cover}
   .p-test .qz-pts li::after{font-size:20px;order:-1}
   .p-test .qz-pts li:nth-child(2)::after{content:"🧭"}
   .p-test .qz-pts li:nth-child(3)::after{content:"🎯"}
-  .p-test .qz-start{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;width:100%;justify-content:center;margin-top:18px;padding:18px;font-size:18px;box-shadow:0 12px 26px rgba(31,81,53,.3)}
+  .p-test .qz-start{width:100%;justify-content:center;margin-top:18px;padding:18px;font-size:18px;box-shadow:0 12px 26px rgba(31,81,53,.3)}
   .hdr-hidden .p-test .qz-start,.p-test.hdr-hidden .qz-start{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
   /* questions en plein écran */
   body.qz-full{overflow:hidden}
