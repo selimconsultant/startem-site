@@ -1218,3 +1218,40 @@ img.cf-av{object-fit:cover}
 .qg-mob .qt-go svg,.qm-row .qt-go svg{width:16px;height:16px}
 }
 @media (max-width:900px){.p-home .qm-row .qt-mob b,.qm-row .qt-mob b,.qg-mob b{font-size:17px}.qm-row .qt-mob{overflow:visible}}
+/* ===== Accueil ordinateur, piste B (10/12) : titre + carte du test, plus d'air ===== */
+.htest,.fsec,.dsk-h{display:none}
+@media (min-width:901px){
+  .mob-h{display:none}.dsk-h{display:inline}
+  .p-home .hero{padding:96px 0 84px}
+  .p-home .hero .grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:72px;align-items:center}
+  .p-home .hero .finder{display:none}
+  .p-home .hero .chip{background:none;padding:0;color:var(--muted);margin-bottom:18px}
+  .p-home .hero h1{font-size:clamp(52px,5vw,74px);line-height:1.04;max-width:none}
+  .p-home .hero .sub{font-size:20px;max-width:40ch;margin-top:26px}
+  .p-home .hero .actions{gap:30px;align-items:center}
+  .p-home .hero .actions .btn-line{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:6px;box-shadow:none}
+  .p-home .hero .actions .btn-line:hover{transform:none;color:var(--green)}
+  .htest{display:block;position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:36px;padding:44px 40px;text-decoration:none;box-shadow:0 30px 60px rgba(15,42,28,.16);transition:transform .25s,box-shadow .25s}
+  .htest:hover{transform:translateY(-4px);box-shadow:0 36px 70px rgba(15,42,28,.22)}
+  .htest::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--green)}
+  .htest .k{position:relative;z-index:1;color:var(--lime);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .htest b{position:relative;z-index:1;display:block;font-size:clamp(34px,3.1vw,44px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 16px}
+  .htest b em{color:var(--orange);font-style:normal}
+  .htest p{color:#c9d6cd;font-size:17px;line-height:1.55;margin:0 0 26px}
+  .htest .go{display:inline-flex;gap:10px;align-items:center;background:var(--lime);color:var(--ink);font-weight:700;border-radius:999px;padding:15px 24px}
+  .htest .go svg{width:18px;height:18px}
+  /* bandeau des guides seul, sur une ligne */
+  .p-home .qtease{padding:0 0 30px}
+  .p-home .qtease .qt-in{display:none}
+  .p-home .qt-row{grid-template-columns:1fr}
+  .p-home .qg-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:36px;align-items:center;transform:none;background:var(--gray);padding:28px 36px;border-radius:30px}
+  .p-home .qg-in .sv-covers{position:static;grid-row:1/4;height:104px}.p-home .qg-in .sv-covers img{height:104px}
+  .p-home .qg-in .qt-k,.p-home .qg-in h2,.p-home .qg-in p{grid-column:2}
+  .p-home .qg-in h2{max-width:none;font-size:28px}
+  .p-home .qg-in .btn{grid-column:3;grid-row:1/4;margin:0}
+  .p-home .qg-in:hover{transform:translateY(-3px)}
+  /* « Par où commencer ? » descend dans sa propre section */
+  .fsec{display:block;padding:40px 0 20px}
+  .fsec .finder{max-width:760px;margin:0 auto}
+}
+@media (max-width:900px){.dbr{display:none}}
