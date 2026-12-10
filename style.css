@@ -1123,3 +1123,23 @@ img.cf-av{object-fit:cover}
 .gd-dl[hidden],.gf-ok[hidden],.gf-in[hidden]{display:none!important}
 .gf-ok b{line-height:1.1}.gf-dls{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 6px}.gf-after{color:#cfe3d6;font-size:16px}
 .gd-dl:not([hidden]){animation:gdpop .6s ease 2}@keyframes gdpop{50%{transform:scale(1.06);box-shadow:4px 4px 0 var(--orange)}}
+/* Accueil ordinateur : le haut tient dans l'écran, le test reste visible */
+@media (min-width:901px){
+.hero{padding:24px 0 20px}
+.hero .chip{margin-bottom:14px}
+.hero h1{font-size:clamp(46px,min(5.6vw,9.2vh),96px)}
+.hero .sub{font-size:19px;margin:16px 0 22px;max-width:36ch}
+.hero h1 + .actions{margin-top:24px}
+.fcard{padding:24px 28px;border-radius:32px}
+.fq{font-size:26px}.fs{margin:4px 0 14px;font-size:15px}
+.fopts{gap:8px}.fopts button{font-size:15px;padding-top:10px;padding-bottom:10px}
+.fres{margin-top:12px;padding:16px 20px}.fres b{font-size:21px}
+.qtease{padding-top:0}
+}
+@media (min-width:901px){
+.hero .grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.hero{padding-top:12px}
+.fcard{padding:20px 24px}.fq{font-size:24px}
+.fopts button{padding-top:8px;padding-bottom:8px}
+.fres{padding:14px 18px;gap:4px}.fres p{font-size:14px;margin:0}
+}
