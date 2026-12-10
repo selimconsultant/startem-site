@@ -379,3 +379,24 @@
     });
   });
 })();
+
+/* ===== Guides gratuits : prénom + e-mail, puis liens ===== */
+(function(){
+  document.querySelectorAll('[data-gform]').forEach(function(f){
+    var err = f.querySelector('.cf-err');
+    function val(n){ return (f.elements[n].value || '').trim(); }
+    function show(){ f.querySelector('.gf-in').hidden = true; f.querySelector('.gf-ok').hidden = false; document.querySelectorAll('[data-gdl]').forEach(function(a){ a.hidden = false; }); var g = document.querySelector('.gd-grid'); if(g) g.scrollIntoView({behavior:'smooth', block:'start'}); }
+    f.addEventListener('submit', function(e){
+      e.preventDefault(); err.hidden = true;
+      if(f.elements.botcheck.checked) return;
+      var miss = [];
+      if(!val('nom')) miss.push('votre prénom');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) miss.push('un e-mail valide');
+      if(!f.elements.ok.checked) miss.push('votre accord (case à cocher)');
+      if(miss.length){ err.textContent = 'Il manque ' + miss.join(', ') + '.'; err.hidden = false; return; }
+      var btn = f.querySelector('[type=submit]'); btn.disabled = true;
+      fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify({access_key:f.dataset.key, subject:'Guides gratuits téléchargés : ' + val('nom'), from_name:'Site Startem Consulting', replyto:val('email'), 'Prénom':val('nom'), 'E-mail':val('email'), 'Accord':'Oui, accepte d’être recontacté au sujet des guides'})})
+        .catch(function(){}).then(show);
+    });
+  });
+})();
