@@ -1143,3 +1143,18 @@ img.cf-av{object-fit:cover}
 .fopts button{padding-top:8px;padding-bottom:8px}
 .fres{padding:14px 18px;gap:4px}.fres p{font-size:14px;margin:0}
 }
+/* Services : cartouche vers les guides gratuits */
+.sv-hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:center}
+.sv-guides{position:relative;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--lilac);border-radius:28px;padding:26px 26px 24px;transform:rotate(2deg);transition:transform .25s,box-shadow .25s}
+.sv-guides:hover{transform:rotate(0) translateY(-3px);box-shadow:5px 5px 0 var(--orange)}
+.sv-covers{display:flex;height:120px;margin-bottom:6px}
+.sv-covers img{height:120px;width:auto;border-radius:8px;box-shadow:0 8px 18px rgba(15,42,28,.18)}
+.sv-covers img:first-child{transform:rotate(-5deg)}.sv-covers img:last-child{transform:rotate(4deg) translate(-14px,6px)}
+.sv-k{align-self:flex-start;font-size:13px;font-weight:700;background:#fff;border-radius:999px;padding:4px 12px}
+.sv-guides b{font-size:26px;line-height:1.1;letter-spacing:-.02em}.sv-guides b em{color:var(--orange-d);font-style:normal}
+.sv-p{color:var(--muted);font-size:16px;line-height:1.45}
+.sv-go{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--green);margin-top:4px}
+.phero .sv-guides p,.phero .sv-hero .sv-p{margin:0;font-size:16px}
+@media (max-width:900px){.sv-hero{grid-template-columns:1fr;gap:28px}.sv-guides{transform:rotate(1deg)}.sv-covers,.sv-covers img{height:90px}}
+.sv-guides b em{white-space:nowrap}
+@media (max-width:900px){.sv-guides{display:grid;grid-template-columns:78px 1fr;column-gap:16px;row-gap:4px;padding:16px 18px;border-radius:22px}.sv-covers{grid-row:1/5;height:auto;margin:0;align-items:center}.sv-covers img{height:86px}.sv-covers img:last-child{display:none}.sv-guides b{font-size:19px}.sv-p{display:none}.sv-k{font-size:12px;padding:3px 10px}.sv-go{font-size:15px;margin:0}}
