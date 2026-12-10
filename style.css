@@ -1193,3 +1193,4 @@ img.cf-av{object-fit:cover}
 .gd-sticky.off{opacity:0;transform:translateY(20px);pointer-events:none}
 .gform{margin-top:48px}
 }
+@media (max-width:900px){.sv-guides{display:none}}
