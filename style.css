@@ -1121,3 +1121,5 @@ img.cf-av{object-fit:cover}
 .gd-legal{margin-top:28px;font-size:15px}
 @media (max-width:900px){.gd-grid,.gf-row{grid-template-columns:1fr}.gd-card{grid-template-columns:110px 1fr;gap:18px;padding:20px}.gd-body h3{font-size:21px}.gform{padding:30px 24px;border-radius:28px}}
 .gd-dl[hidden],.gf-ok[hidden],.gf-in[hidden]{display:none!important}
+.gf-ok b{line-height:1.1}.gf-dls{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 6px}.gf-after{color:#cfe3d6;font-size:16px}
+.gd-dl:not([hidden]){animation:gdpop .6s ease 2}@keyframes gdpop{50%{transform:scale(1.06);box-shadow:4px 4px 0 var(--orange)}}
