@@ -408,3 +408,15 @@
   new IntersectionObserver(function(en){ s.classList.toggle('off', en[0].isIntersecting || f.classList.contains('done')); }).observe(f);
   f.addEventListener('submit', function(){ setTimeout(function(){ if(!f.querySelector('.gf-ok').hidden){ f.classList.add('done'); s.classList.add('off'); } }, 1500); });
 })();
+// Fond « aurore discrète » sur ordinateur : halos qui dérivent et halo qui suit la souris
+(function(){
+  if(!window.matchMedia('(min-width: 901px)').matches) return;
+  var a = document.createElement('div'); a.className = 'aurora'; a.setAttribute('aria-hidden','true');
+  a.innerHTML = '<span></span><span></span><span></span><b></b>';
+  document.body.prepend(a);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var b = a.querySelector('b'), tx = innerWidth * .7, ty = 260, x = tx, y = ty, run = false;
+  function loop(){ x += (tx - x) * .05; y += (ty - y) * .05; b.style.transform = 'translate(' + x + 'px,' + y + 'px)'; if(Math.abs(tx - x) + Math.abs(ty - y) > .5) requestAnimationFrame(loop); else run = false; }
+  addEventListener('pointermove', function(e){ tx = e.clientX; ty = e.clientY; if(!run){ run = true; requestAnimationFrame(loop); } }, {passive:true});
+  loop();
+})();

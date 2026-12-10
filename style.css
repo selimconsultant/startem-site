@@ -1255,3 +1255,18 @@ img.cf-av{object-fit:cover}
   .fsec .finder{max-width:760px;margin:0 auto}
 }
 @media (max-width:900px){.dbr{display:none}}
+/* ===== Fond « aurore discrète » sur ordinateur (10/12) ===== */
+.aurora{display:none}
+@media (min-width:901px){
+  .aurora{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .aurora span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:aurDrift 28s ease-in-out infinite alternate}
+  .aurora span:nth-child(1){width:560px;height:560px;background:#c9f5e1;left:-160px;top:-120px}
+  .aurora span:nth-child(2){width:460px;height:460px;background:#ffe6d3;right:-100px;top:40%;animation-duration:34s;animation-delay:-10s}
+  .aurora span:nth-child(3){width:400px;height:400px;background:#e3f8ee;left:40%;bottom:-200px;animation-duration:38s;animation-delay:-5s}
+  .aurora b{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(167,243,208,.55),rgba(167,243,208,0) 65%);opacity:.42;will-change:transform}
+  @keyframes aurDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,40px) scale(1.08)}100%{transform:translate(-50px,70px) scale(.96)}}
+  html{background:#fff}body{background:transparent}
+  section.light,.sec,.hero,.phero{background:transparent}
+}
+@media (min-width:901px) and (prefers-reduced-motion:reduce){.aurora span{animation:none}.aurora b{display:none}}
+@media (min-width:901px){.header,.svcnav{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
