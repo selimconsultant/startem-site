@@ -1171,3 +1171,8 @@ img.cf-av{object-fit:cover}
 .article .gart b{font-size:26px}.article .gart .sv-p{font-size:16px;margin:0}
 @media (max-width:900px){.gbox{flex-wrap:wrap;gap:10px}.gb-go{margin-left:0}.gart{grid-template-columns:1fr;gap:16px;padding:22px}.gart .sv-covers,.gart .sv-covers img{height:96px}.gart b{font-size:21px}}
 .gart .sv-p,.gart{font-weight:400}.gart b,.gart .sv-k,.gart .btn{font-weight:700}.article a.gart,.article a.gart:hover{text-decoration:none;color:var(--ink)}.article a.gart .btn{color:#fff}
+/* Accueil : texte du test aligné sur le haut de page, plus d'air au-dessus */
+@media (min-width:901px){.qtease{padding-top:44px}.qtease .qt-in{margin-left:-24px;padding-left:24px}}
+@media (min-width:1340px){.qtease .qt-in{margin-left:-48px;padding-left:48px}}
+@media (min-width:901px){.header .wrap{flex-wrap:nowrap}.nav{flex-wrap:nowrap;gap:6px 22px;white-space:nowrap}}
+@media (min-width:901px) and (max-width:1180px){.nav{gap:6px 14px;font-size:15px}}
