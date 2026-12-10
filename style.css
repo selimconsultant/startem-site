@@ -1158,3 +1158,16 @@ img.cf-av{object-fit:cover}
 @media (max-width:900px){.sv-hero{grid-template-columns:1fr;gap:28px}.sv-guides{transform:rotate(1deg)}.sv-covers,.sv-covers img{height:90px}}
 .sv-guides b em{white-space:nowrap}
 @media (max-width:900px){.sv-guides{display:grid;grid-template-columns:78px 1fr;column-gap:16px;row-gap:4px;padding:16px 18px;border-radius:22px}.sv-covers{grid-row:1/5;height:auto;margin:0;align-items:center}.sv-covers img{height:86px}.sv-covers img:last-child{display:none}.sv-guides b{font-size:19px}.sv-p{display:none}.sv-k{font-size:12px;padding:3px 10px}.sv-go{font-size:15px;margin:0}}
+/* Liens vers les guides gratuits */
+.gbox{display:flex;align-items:center;gap:16px;margin-top:28px;padding:18px 22px;border-radius:22px;background:var(--orange-l);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.45;transition:transform .2s,box-shadow .2s}
+.gbox:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--orange)}
+.gb-e{font-size:28px;flex:none}.gb-go{margin-left:auto;flex:none;font-weight:700;color:var(--green);white-space:nowrap}
+.gart{display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:center;margin:48px 0 8px;padding:28px 30px;border-radius:28px;background:var(--lilac);color:var(--ink);text-decoration:none;transform:rotate(-.6deg);transition:transform .25s,box-shadow .25s}
+.gart:hover{transform:rotate(0) translateY(-3px);box-shadow:5px 5px 0 var(--orange)}
+.gart .sv-covers{height:130px;margin:0}.gart .sv-covers img{height:130px}
+.ga-t{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.gart b{font-size:26px;line-height:1.12;letter-spacing:-.02em}.gart b em{color:var(--orange-d);font-style:normal}
+.gart .btn{margin-top:6px;padding:13px 24px}
+.article .gart b{font-size:26px}.article .gart .sv-p{font-size:16px;margin:0}
+@media (max-width:900px){.gbox{flex-wrap:wrap;gap:10px}.gb-go{margin-left:0}.gart{grid-template-columns:1fr;gap:16px;padding:22px}.gart .sv-covers,.gart .sv-covers img{height:96px}.gart b{font-size:21px}}
+.gart .sv-p,.gart{font-weight:400}.gart b,.gart .sv-k,.gart .btn{font-weight:700}.article a.gart,.article a.gart:hover{text-decoration:none;color:var(--ink)}.article a.gart .btn{color:#fff}
