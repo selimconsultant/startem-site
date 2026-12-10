@@ -400,3 +400,11 @@
     });
   });
 })();
+
+/* Guides : bouton fixe sur téléphone, caché quand le formulaire est visible */
+(function(){
+  var s = document.querySelector('[data-gsticky]'), f = document.getElementById('recevoir');
+  if(!s || !f || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(en){ s.classList.toggle('off', en[0].isIntersecting || f.classList.contains('done')); }).observe(f);
+  f.addEventListener('submit', function(){ setTimeout(function(){ if(!f.querySelector('.gf-ok').hidden){ f.classList.add('done'); s.classList.add('off'); } }, 1500); });
+})();
