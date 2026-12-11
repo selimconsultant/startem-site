@@ -266,8 +266,32 @@
   document.querySelectorAll('.asheet').forEach(attachDrag);
   // points sous les carrousels
   var nudge = ('IntersectionObserver' in window) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? new IntersectionObserver(function(en){ en.forEach(function(e){ if(!e.isIntersecting) return; nudge.unobserve(e.target); var r = e.target; if(r.scrollLeft > 5) return; setTimeout(function(){ r.style.scrollSnapType = 'none'; r.scrollBy({left: 70, behavior: 'smooth'}); setTimeout(function(){ r.scrollTo({left: 0, behavior: 'smooth'}); setTimeout(function(){ r.style.scrollSnapType = ''; }, 600); }, 550); }, 400); }); }, {threshold: .6}) : null;
+  // Accueil téléphone : les 4 piliers en paquet de cartes qu'on tire en les faisant glisser
+  (function(){
+    var r = document.querySelector('.p-home .rows');
+    if(!r || !window.matchMedia('(max-width: 900px)').matches) return;
+    r.classList.add('deck');
+    var cards = [].slice.call(r.children), n = cards.length, order = cards.map(function(c, i){ return i; }), busy = false, moved = false;
+    var dots = document.createElement('div'); dots.className = 'rdots'; dots.setAttribute('aria-hidden','true');
+    for(var i = 0; i < n; i++) dots.appendChild(document.createElement('i'));
+    var hint = document.createElement('p'); hint.className = 'deck-hint'; hint.innerHTML = '<span aria-hidden="true">👆</span> Faites glisser la carte pour tirer la suivante';
+    r.after(dots); dots.after(hint);
+    function lay(){ order.forEach(function(ci, pos){ var c = cards[ci]; c.style.transition = ''; c.style.transform = ''; c.setAttribute('data-pos', Math.min(pos, 3)); c.setAttribute('aria-hidden', pos ? 'true' : 'false'); c.tabIndex = pos ? -1 : 0; }); dots.querySelectorAll('i').forEach(function(d, j){ d.classList.toggle('on', j === order[0]); }); }
+    function draw(dir){ if(busy) return; busy = true; hint.classList.add('done'); buzz(); var c = cards[order[0]];
+      c.style.transition = 'transform .38s cubic-bezier(.3,.7,.4,1), opacity .38s'; c.style.transform = 'translate(' + (dir * 130) + '%,-20px) rotate(' + (dir * 22) + 'deg)'; c.style.opacity = '0';
+      setTimeout(function(){ order.push(order.shift()); c.style.transition = 'none'; c.style.opacity = ''; lay(); busy = false; }, 380); }
+    var x0 = null, y0 = 0, dx = 0, lock = null;
+    r.addEventListener('touchstart', function(e){ if(busy) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; lock = null; moved = false; }, {passive:true});
+    r.addEventListener('touchmove', function(e){ if(x0 === null) return; dx = e.touches[0].clientX - x0; var dy = e.touches[0].clientY - y0;
+      if(lock === null && Math.abs(dx) + Math.abs(dy) > 8) lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if(lock !== 'x') return; e.preventDefault(); moved = true; var c = cards[order[0]]; c.style.transition = 'none'; c.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 14) + 'deg)'; }, {passive:false});
+    r.addEventListener('touchend', function(){ if(x0 === null) return; x0 = null; if(lock !== 'x') return; if(Math.abs(dx) > 70) draw(dx > 0 ? 1 : -1); else lay(); });
+    r.addEventListener('click', function(e){ if(moved){ e.preventDefault(); moved = false; } }, true);
+    lay();
+    if(nudge && 'IntersectionObserver' in window){ var io = new IntersectionObserver(function(en){ if(!en[0].isIntersecting) return; io.disconnect(); setTimeout(function(){ var c = cards[order[0]]; c.classList.add('peek'); setTimeout(function(){ c.classList.remove('peek'); }, 1300); }, 500); }, {threshold: .6}); io.observe(r); }
+  })();
   document.querySelectorAll('.p-home .rows, .p-home .cards, .tq, .p-about .ab-three').forEach(function(r){
-    if(!window.matchMedia('(max-width: 900px)').matches || r.closest('.p-insp')) return;
+    if(!window.matchMedia('(max-width: 900px)').matches || r.closest('.p-insp') || r.classList.contains('deck')) return;
     if(nudge) nudge.observe(r);
     var n = r.children.length, dots = document.createElement('div'); dots.className = 'rdots'; dots.setAttribute('aria-hidden','true');
     for(var i = 0; i < n; i++){ var d = document.createElement('i'); if(!i) d.className = 'on'; dots.appendChild(d); }
