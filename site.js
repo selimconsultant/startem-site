@@ -266,6 +266,24 @@
   document.querySelectorAll('.asheet').forEach(attachDrag);
   // points sous les carrousels
   var nudge = ('IntersectionObserver' in window) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? new IntersectionObserver(function(en){ en.forEach(function(e){ if(!e.isIntersecting) return; nudge.unobserve(e.target); var r = e.target; if(r.scrollLeft > 5) return; setTimeout(function(){ r.style.scrollSnapType = 'none'; r.scrollBy({left: 70, behavior: 'smooth'}); setTimeout(function(){ r.scrollTo({left: 0, behavior: 'smooth'}); setTimeout(function(){ r.style.scrollSnapType = ''; }, 600); }, 550); }, 400); }); }, {threshold: .6}) : null;
+  // Accueil téléphone : main de cartes qu'on distribue puis qu'on feuillette du doigt
+  (function(){
+    var h = document.querySelector('.p-home .stories');
+    if(!h || !window.matchMedia('(max-width: 900px)').matches) return;
+    var cs = [].slice.call(h.querySelectorAll('.sto')).filter(function(c){ return c.getAttribute('data-story') !== 'test'; });
+    setTimeout(wave, 1000);
+    function lift(c){ cs.forEach(function(x){ x.classList.toggle('up', x === c); }); }
+    function wave(){ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; cs.forEach(function(c, i){ setTimeout(function(){ lift(c); }, i * 160); }); setTimeout(function(){ lift(null); }, cs.length * 160 + 120); }
+    var x0 = null, y0 = 0, lock = null, cur = null, slid = false;
+    h.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; lock = null; slid = false; }, {passive:true});
+    h.addEventListener('touchmove', function(e){ if(x0 === null) return; var t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if(lock === null && Math.abs(dx) + Math.abs(dy) > 6) lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if(lock !== 'x') return; e.preventDefault(); slid = true;
+      var c = null; cs.forEach(function(x){ var r = x.getBoundingClientRect(); if(t.clientX >= r.left && t.clientX <= r.right) c = x; });
+      if(c && c !== cur){ cur = c; lift(c); buzz(); } }, {passive:false});
+    h.addEventListener('touchend', function(){ x0 = null; if(slid){ var c = cur; setTimeout(function(){ if(cur === c){ lift(null); cur = null; } }, 900); } });
+    h.addEventListener('click', function(e){ if(slid){ e.preventDefault(); e.stopPropagation(); slid = false; } }, true);
+  })();
   // Accueil téléphone : les 4 piliers en paquet de cartes qu'on tire en les faisant glisser
   (function(){
     var r = document.querySelector('.p-home .rows');
