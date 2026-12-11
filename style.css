@@ -1303,3 +1303,5 @@ img.cf-av{object-fit:cover}
   .p-home .sto{gap:6px;padding:5px 11px 5px 5px;font-size:13px}
   .p-home .sto .ring{width:24px;height:24px}.p-home .sto .in{font-size:13px}
 }
+@media (max-width:900px){.p-home .stories{display:none!important}}
+@media (max-width:900px){.qm-row .qt-mob,.p-home .qm-row .qt-mob,.qg-mob{min-height:0}}
