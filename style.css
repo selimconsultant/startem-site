@@ -1272,14 +1272,6 @@ img.cf-av{object-fit:cover}
 @media (min-width:901px){.header,.svcnav{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
 /* ===== Téléphone : accueil revu (11/12) ===== */
 @media (max-width:900px){
-  /* raccourcis en pastilles, plus de bulles façon Instagram */
-  .p-home .stories{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;margin:0 0 22px;padding:0;scroll-snap-type:none}
-  .p-home .sto{width:auto;display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 7px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.85);font:600 14px/1 'Outfit',sans-serif;transition:transform .15s,background .15s}
-  .p-home .sto:active{transform:scale(.95);background:#e9fbf2}
-  .p-home .sto .ring{width:28px;height:28px;padding:0;background:none!important;border-radius:50%}
-  .p-home .sto .in{border:0;background:#e9fbf2;font-size:15px}
-  .p-home .sto.seen .in{background:var(--gray)}
-  .p-home .sto .sl{margin:0}
   /* test + guides : deux cartes droites, même hauteur */
   .qm-row{gap:10px;align-items:stretch}
   .qg-mob{transform:none}
@@ -1298,10 +1290,22 @@ img.cf-av{object-fit:cover}
   .deck-hint{text-align:center;font-size:13px;color:var(--muted);margin:8px 0 0;transition:opacity .4s}
   .deck-hint.done{opacity:0}
 }
-@media (max-width:900px){
-  .p-home .stories{gap:6px}
-  .p-home .sto{gap:6px;padding:5px 11px 5px 5px;font-size:13px}
-  .p-home .sto .ring{width:24px;height:24px}.p-home .sto .in{font-size:13px}
-}
-@media (max-width:900px){.p-home .stories{display:none!important}}
 @media (max-width:900px){.qm-row .qt-mob,.p-home .qm-row .qt-mob,.qg-mob{min-height:0}}
+/* Téléphone : raccourcis en « main de cartes » (11/12, choix de Sélim) */
+@media (max-width:900px){
+  .p-home .stories{display:flex;justify-content:center;overflow:visible;margin:0 0 24px;padding:8px 0 10px;scroll-snap-type:none;gap:0}
+  .p-home .sto[data-story="test"]{display:none}
+  .p-home .sto{flex:0 0 25%;width:auto;margin:0 -4px;height:118px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;padding:11px 10px;font:700 13px/1.1 'Outfit',sans-serif;color:var(--ink);box-shadow:0 8px 18px -10px rgba(15,42,28,.4);transition:transform .2s}
+  .p-home .sto .ring{width:auto;height:auto;padding:0;background:none!important;border-radius:0}
+  .p-home .sto .in{width:auto;height:auto;border:0;background:none;font-size:22px;place-items:start}
+  .p-home .sto .in img{width:30px;height:30px;border-radius:50%;border:2px solid #fff}
+  .p-home .sto .sl{margin:0;white-space:normal}
+  .p-home .sto[data-story="methode"]{background:var(--lilac);transform:rotate(-7deg) translateY(6px)}
+  .p-home .sto[data-story="avis"]{background:var(--lime);transform:rotate(-2deg)}
+  .p-home .sto[data-story="moi"]{background:var(--green);color:#fff;transform:rotate(2deg)}
+  .p-home .sto[data-story="real"]{background:var(--orange-l);transform:rotate(7deg) translateY(6px)}
+  .p-home .sto:active{transform:scale(.94)!important}
+  .p-home .sto.seen .ring{background:none}
+}
+@media (max-width:380px){.p-home .sto{font-size:11.5px;padding:10px 8px;height:108px;margin:0 -2px}.p-home .sto .in{font-size:19px}}
+@media (max-width:900px){.p-home .sto[data-story="moi"] .sl{white-space:nowrap}}
