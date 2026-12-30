@@ -1338,3 +1338,5 @@ img.cf-av{object-fit:cover}
 @media (max-width:380px){.cal-mob{flex-wrap:wrap}.cal-mob .cm-go{width:100%;justify-content:center}}
 @keyframes cmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.cal-mob .cm-ic{animation:none}}
+/* Accueil téléphone : sans la phrase « Consultant… » au-dessus du titre (30/12) */
+@media (max-width:900px){.p-home p.chip{display:none}}
