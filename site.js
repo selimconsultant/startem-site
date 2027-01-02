@@ -231,6 +231,8 @@
       function done(){ f.querySelectorAll('.cf-s,.cf-more,.cf-go,.cf-k').forEach(function(x){ x.hidden = true; }); f.querySelector('.cf-ok').hidden = false; f.classList.add('sent'); }
       if(!key){ f.querySelector('.cf-ok').innerHTML = '<b>Votre messagerie s’ouvre avec le message prêt.</b><span>Il ne reste qu’à cliquer sur Envoyer. Je vous réponds sous 24 heures.</span>'; location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent('Prise de contact – ' + val('nom')) + '&body=' + encodeURIComponent(txt); done(); return; }
       btn.disabled = true;
+      // copie dans Brevo, indépendante de l’e-mail
+      fetch('/api/contact', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json'}, body: JSON.stringify({source:'contact', prenom:val('nom'), email:val('email'), structure:pick.structure, besoin:pick.besoin, quand:pick.quand})}).catch(function(){});
       fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify({access_key:key, subject:'Nouveau contact : ' + val('nom') + ' – ' + pick.besoin + ' (' + pick.structure + ')', from_name:'Site Startem Consulting', replyto:val('email'), 'Prénom':val('nom'), 'E-mail':val('email'), 'Structure':pick.structure, 'Besoin':pick.besoin, 'Échéance':pick.quand, 'Message libre':val('message') || '(aucun)', 'Phrase complète':txt.split('\n\n')[0]})})
         .then(function(r){ return r.json(); }).then(function(j){ if(j.success){ done(); } else { throw 0; } })
         .catch(function(){ btn.disabled = false; err.innerHTML = 'Oups, l’envoi n’a pas fonctionné. Écrivez-moi directement : <a href="mailto:' + f.dataset.mail + '">' + f.dataset.mail + '</a>'; err.hidden = false; });
@@ -437,6 +439,8 @@
       if(!f.elements.ok.checked) miss.push('votre accord (case à cocher)');
       if(miss.length){ err.textContent = 'Il manque ' + miss.join(', ') + '.'; err.hidden = false; return; }
       var btn = f.querySelector('[type=submit]'); btn.disabled = true;
+      // copie dans Brevo, indépendante de l’e-mail
+      fetch('/api/contact', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json'}, body: JSON.stringify({source:'guides', prenom:val('nom'), email:val('email'), consent:true})}).catch(function(){});
       fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify({access_key:f.dataset.key, subject:'Guides gratuits téléchargés : ' + val('nom'), from_name:'Site Startem Consulting', replyto:val('email'), 'Prénom':val('nom'), 'E-mail':val('email'), 'Accord':'Oui, accepte d’être recontacté au sujet des guides'})})
         .catch(function(){}).then(show);
     });
