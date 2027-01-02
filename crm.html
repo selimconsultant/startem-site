@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CRM Startem</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e3f6ec">
+<meta name="apple-mobile-web-app-title" content="CRM Startem">
+<link rel="manifest" href="/crm.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/crm-192.png">
+<link rel="apple-touch-icon" href="/images/crm-180.png">
+<script>
+// Ouvert depuis l'icône : on va droit au CRM. Ouvert dans le navigateur : on montre comment ajouter l'icône.
+var CRM='https://claude.ai/artifact/VWgGstJPCyCFRKwm7LXBg6';
+var icone=/[?&]app=1/.test(location.search)||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+if(icone)location.href=CRM;
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:#e3f6ec;color:#1f3b2d;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:100%;max-width:400px;text-align:center}
+img{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 18px}
+h1{font-size:28px;line-height:1.2;margin:0 0 22px}
+a{display:block;background:#257a4b;color:#fff;text-decoration:none;font-weight:600;border-radius:16px;padding:15px 20px}
+a:focus-visible{outline:3px solid #1f3b2d;outline-offset:3px}
+section{background:#fff;border-radius:20px;padding:18px 20px;margin-top:22px;text-align:left}
+h2{font-size:17px;margin:0 0 8px}
+p{margin:0 0 10px}p:last-child{margin:0}
+.icone section{display:none}
+</style>
+</head>
+<body>
+<main>
+<img src="/images/crm-192.png" alt="" width="112" height="112">
+<h1>CRM Startem</h1>
+<a href="https://claude.ai/artifact/VWgGstJPCyCFRKwm7LXBg6">Ouvrir mon CRM</a>
+<section>
+<h2>Mettre l'icône sur ton téléphone</h2>
+<p><strong>Android, dans Chrome&nbsp;:</strong> touche ⋮, puis «&nbsp;Ajouter à l'écran d'accueil&nbsp;».</p>
+<p><strong>iPhone, dans Safari&nbsp;:</strong> touche Partager, puis «&nbsp;Sur l'écran d'accueil&nbsp;».</p>
+</section>
+</main>
+<script>if(icone)document.documentElement.className='icone'</script>
+</body>
+</html>
