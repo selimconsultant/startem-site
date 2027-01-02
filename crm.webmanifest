@@ -1,0 +1,16 @@
+{
+  "id": "/crm",
+  "name": "CRM Startem",
+  "short_name": "CRM Startem",
+  "lang": "fr",
+  "start_url": "/crm?app=1",
+  "scope": "/crm",
+  "display": "standalone",
+  "background_color": "#e3f6ec",
+  "theme_color": "#e3f6ec",
+  "icons": [
+    {"src": "/images/crm-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/images/crm-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/images/crm-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
